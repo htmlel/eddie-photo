@@ -178,11 +178,16 @@
       text-align: center;
     }
 
-    /* no hint while it develops; once it has, invite them back into the light */
-    .hint .after { display: none; }
+    /* no hint while it develops; once it has, invite them back into the light, then to pick it up */
+    .hint .after, .hint .enlarge, .hint .tap { display: none; }
     body.developed .hint .before { display: none; }
-    body.developed .hint .after { display: inline; }
-    body.dark .hint, body.developed:not(.dark) .hint { visibility: hidden; }
+    body.dark.developed .hint .after { display: inline; }
+    body.developed:not(.dark) .hint .enlarge { display: inline; }
+    @media (pointer: coarse) {
+      .hint .click { display: none; }
+      .hint .tap { display: inline; }
+    }
+    body.dark .hint { visibility: hidden; }
     body.dark.developed .hint { visibility: visible; }
 
     @keyframes dip {
@@ -512,7 +517,7 @@
     </div>
     </div>
 
-    <p class="hint"><span class="before">Turn off the lights</span><span class="after">Turn on the lights</span></p>
+    <p class="hint"><span class="before">Turn off the lights</span><span class="after">Turn on the lights</span><span class="enlarge"><span class="click">Click</span><span class="tap">Tap</span> to enlarge</span></p>
   </main>
 
   <div class="held" id="held" tabindex="-1" hidden>
