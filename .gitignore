@@ -1,0 +1,14 @@
+.DS_Store
+
+# Not part of the site: old working files kept on disk only.
+images/darkmode_switch.png
+images/lightmode_switch.png
+images/file_00000000bca061f7b1521d13ed87db1b.png
+images/file_00000000e67861f7aba932aa0c7e87e5.png
+images/image-1.jpeg
+images/photos/01.jpg
+images/photos/01-thumb.jpg
+
+# Impeccable working material (sketches, screenshots).
+.impeccable/mocks/
+.impeccable/hook.cache.json

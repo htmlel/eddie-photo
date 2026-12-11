@@ -1,37 +1,225 @@
 <!doctype html>
-<html lang="en" data-published>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <title>eddie's darkroom</title>
-  <meta name="description" content="A 3D photo journal you can flip through.">
-  <link rel="icon" href="data:,">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@600&display=swap">
-  <link rel="stylesheet" href="book.css">
+  <meta name="color-scheme" content="light dark">
+  <title>Eddie Cisneros</title>
+  <meta name="description" content="Photographs by Eddie Cisneros, hung by the camera that took them.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Eddie Cisneros">
+  <meta property="og:description" content="Photographs by Eddie Cisneros, hung by the camera that took them.">
+  <meta property="og:url" content="https://www.eddiecisneros.com/">
+  <meta property="og:image" content="https://www.eddiecisneros.com/images/photos/canon-5d-mark-iii/wall/019.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/favicon-64x64.png">
+  <link rel="preload" href="assets/fonts/sofia-sans-extra-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script>
+    document.documentElement.classList.add('js');
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
 </head>
 <body>
-  <button id="publish" class="publish" type="button" title="Download your book as a website">Publish</button>
-  <main id="book" class="book" aria-label="Photo book" tabindex="0">
-    <div class="scene"><div class="rig"></div></div>
-    <p class="sr" aria-live="polite"></p>
-  </main>
-  <div class="tools">
-    <p class="status" role="status"></p>
-    <p class="hint" hidden>Click any text to change it. Drag photos to move them.</p>
-    <input id="picker" type="file" accept="image/*" multiple hidden>
-    <div class="controls">
-      <button id="prev" type="button" aria-label="Previous pages" title="Previous pages"><i class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></i><span>Back</span></button>
-      <button id="add" type="button" aria-label="Add my photos" title="Add my photos"><i class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i><span>Add</span></button>
-      <button id="cover" type="button" aria-label="Choose a cover photo" title="Choose a cover photo"><i class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4-4L5 21"/></svg></i><span>Cover</span></button>
-      <button id="clear-cover" type="button" aria-label="Remove the cover photo" title="Remove the cover photo" hidden><i class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></i><span>Remove</span></button>
-      <button id="arrange" type="button" aria-pressed="false" aria-label="Edit photos and text" title="Edit photos and text"><i class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></i><span>Edit</span></button>
-      <button id="reset" type="button" aria-label="Reset these pages" title="Reset these pages" hidden><i class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></i><span>Reset</span></button>
-      <button id="close-book" type="button" aria-label="Close the book" title="Close the book" hidden><i class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg></i><span>Close</span></button>
-      <button id="next" type="button" aria-label="Next pages" title="Next pages"><i class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></i><span>Next</span></button>
+  <header class="top">
+    <h1 class="name">Eddie Cisneros</h1>
+    <div class="top-links">
+      <a class="text-button" href="about.html">About</a>
+      <button id="lights" class="text-button" type="button" hidden>Lights off</button>
     </div>
-  </div>
-  <script type="module" src="book.js"></script>
+  </header>
+
+  <main id="wall" class="wall" tabindex="0" aria-label="Photographs, by camera">
+    <section class="cam" id="fujifilm-x100vi" aria-labelledby="h-fujifilm-x100vi" data-name="Fujifilm X100VI">
+      <header class="plate">
+        <h2 id="h-fujifilm-x100vi">Fujifilm<br>X100VI</h2>
+        <p>2 photographs</p>
+      </header>
+      <a class="ph" href="images/photos/fujifilm-x100vi/125.jpg" style="--r:1.5000" data-w="2400" data-h="1600"><img src="images/photos/fujifilm-x100vi/wall/125.jpg" width="1800" height="1200" alt="Black and white: close portrait of a bearded man in a hoodie on a porch." fetchpriority="high" decoding="async"></a>
+      <a class="ph" href="images/photos/fujifilm-x100vi/126.jpg" style="--r:0.6667" data-w="1600" data-h="2400"><img src="images/photos/fujifilm-x100vi/wall/126.jpg" width="800" height="1200" alt="Black and white: a boarded-up doorway painted with the words &quot;When one door closes, another one always opens.&quot;" decoding="async"></a>
+    </section>
+    <section class="cam" id="fujifilm-x100v" aria-labelledby="h-fujifilm-x100v" data-name="Fujifilm X100V">
+      <header class="plate">
+        <h2 id="h-fujifilm-x100v">Fujifilm<br>X100V</h2>
+        <p>16 photographs</p>
+      </header>
+      <a class="ph" href="images/photos/fujifilm-x100v/109.jpg" style="--r:0.8592" data-w="2063" data-h="2400"><img src="images/photos/fujifilm-x100v/wall/109.jpg" width="1031" height="1200" alt="Black and white: an elderly person in a knit cap sits in an armchair." decoding="async"></a>
+      <a class="ph" href="images/photos/fujifilm-x100v/110.jpg" style="--r:0.6667" data-w="1599" data-h="2400"><img src="images/photos/fujifilm-x100v/wall/110.jpg" width="800" height="1200" alt="Black and white: a bald man in a hooded sweatshirt stands in a doorway." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/fujifilm-x100v/111.jpg" style="--r:1.5000" data-w="2400" data-h="1600"><img src="images/photos/fujifilm-x100v/wall/111.jpg" width="1800" height="1200" alt="Two men in sunglasses and cardigans, one blue and one orange, stand in a yard." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/fujifilm-x100v/112.jpg" style="--r:0.7142" data-w="1714" data-h="2400"><img src="images/photos/fujifilm-x100v/wall/112.jpg" width="857" height="1200" alt="A man in sunglasses and an orange cardigan sits by a window with blinds." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/fujifilm-x100v/113.jpg" style="--r:0.6667" data-w="1365" data-h="2048"><img src="images/photos/fujifilm-x100v/wall/113.jpg" width="800" height="1200" alt="A woman with long pink braids and a pink jacket stands on a street." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/fujifilm-x100v/114.jpg" style="--r:0.6600" data-w="1583" data-h="2400"><img src="images/photos/fujifilm-x100v/wall/114.jpg" width="792" height="1200" alt="A man in glasses and a black T-shirt throws peace signs with both hands, lit by flash." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/fujifilm-x100v/115.jpg" style="--r:0.6667" data-w="1600" data-h="2400"><img src="images/photos/fujifilm-x100v/wall/115.jpg" width="800" height="1200" alt="Black and white: a woman sits at a kitchen table behind stacked pots and dishes." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/fujifilm-x100v/116.jpg" style="--r:1.2942" data-w="2400" data-h="1854"><img src="images/photos/fujifilm-x100v/wall/116.jpg" width="1553" height="1200" alt="Black and white: a woman rests a hand on an older woman who is wiping her eyes, beside a curtained window." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/fujifilm-x100v/117.jpg" style="--r:0.6667" data-w="1600" data-h="2400"><img src="images/photos/fujifilm-x100v/wall/117.jpg" width="800" height="1200" alt="Black and white: a person rests their head on a couch in a dim room." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/fujifilm-x100v/118.jpg" style="--r:0.6667" data-w="1600" data-h="2400"><img src="images/photos/fujifilm-x100v/wall/118.jpg" width="800" height="1200" alt="Black and white: a long-haired young man sits among other people under a party tent." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/fujifilm-x100v/119.jpg" style="--r:1.5000" data-w="2400" data-h="1600"><img src="images/photos/fujifilm-x100v/wall/119.jpg" width="1800" height="1200" alt="Black and white: a woman leans on a man&#x27;s shoulder, both smiling, in front of a tent wall." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/fujifilm-x100v/120.jpg" style="--r:0.6667" data-w="1600" data-h="2400"><img src="images/photos/fujifilm-x100v/wall/120.jpg" width="800" height="1200" alt="Black and white: a young man in glasses and a patterned shirt stands by a glass-paned door." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/fujifilm-x100v/121.jpg" style="--r:1.5000" data-w="2400" data-h="1600"><img src="images/photos/fujifilm-x100v/wall/121.jpg" width="1800" height="1200" alt="Two young women in glasses smile at a table under a party tent." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/fujifilm-x100v/122.jpg" style="--r:0.6667" data-w="1600" data-h="2400"><img src="images/photos/fujifilm-x100v/wall/122.jpg" width="800" height="1200" alt="Black and white: a man in a cap and glasses sits at a table and smiles." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/fujifilm-x100v/123.jpg" style="--r:1.5000" data-w="2400" data-h="1600"><img src="images/photos/fujifilm-x100v/wall/123.jpg" width="1800" height="1200" alt="Black and white: a man in a cap and glasses smiles on an empty street." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/fujifilm-x100v/124.jpg" style="--r:0.6667" data-w="1600" data-h="2400"><img src="images/photos/fujifilm-x100v/wall/124.jpg" width="800" height="1200" alt="Black and white: a man in a cap sits in an armchair in a dark room." loading="lazy" decoding="async"></a>
+    </section>
+    <section class="cam" id="canon-5d-mark-iii" aria-labelledby="h-canon-5d-mark-iii" data-name="Canon 5D Mark III">
+      <header class="plate">
+        <h2 id="h-canon-5d-mark-iii">Canon<br>5D Mark III</h2>
+        <p>17 photographs</p>
+      </header>
+      <a class="ph" href="images/photos/canon-5d-mark-iii/019.jpg" style="--r:1.5000" data-w="2400" data-h="1600"><img src="images/photos/canon-5d-mark-iii/wall/019.jpg" width="1800" height="1200" alt="An older man laughs, seated by a curtained window." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/canon-5d-mark-iii/016.jpg" style="--r:1.5000" data-w="2400" data-h="1600"><img src="images/photos/canon-5d-mark-iii/wall/016.jpg" width="1800" height="1200" alt="Black and white: a person sits among three tall headstones." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/canon-5d-mark-iii/015.jpg" style="--r:1.5000" data-w="2400" data-h="1600"><img src="images/photos/canon-5d-mark-iii/wall/015.jpg" width="1800" height="1200" alt="A person sits cross-legged under a tree in a cemetery at sunset." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/canon-5d-mark-iii/014.jpg" style="--r:0.6667" data-w="1600" data-h="2400"><img src="images/photos/canon-5d-mark-iii/wall/014.jpg" width="800" height="1200" alt="A man in a teal suit and blue tie stands against a wall of ivy." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/canon-5d-mark-iii/013.jpg" style="--r:1.5000" data-w="2400" data-h="1600"><img src="images/photos/canon-5d-mark-iii/wall/013.jpg" width="1800" height="1200" alt="Black and white: a man in a suit seen between two other men&#x27;s shoulders." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/canon-5d-mark-iii/012.jpg" style="--r:1.5000" data-w="2400" data-h="1600"><img src="images/photos/canon-5d-mark-iii/wall/012.jpg" width="1800" height="1200" alt="Close portrait of a bearded man in a plaid shirt." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/canon-5d-mark-iii/011.jpg" style="--r:1.5000" data-w="2400" data-h="1600"><img src="images/photos/canon-5d-mark-iii/wall/011.jpg" width="1800" height="1200" alt="A man in sunglasses and a white shirt looks away, outside a brick building." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/canon-5d-mark-iii/010.jpg" style="--r:1.5000" data-w="2400" data-h="1600"><img src="images/photos/canon-5d-mark-iii/wall/010.jpg" width="1800" height="1200" alt="Close portrait of a man in a white shirt, a crowd blurred behind him." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/canon-5d-mark-iii/009.jpg" style="--r:1.5000" data-w="2400" data-h="1600"><img src="images/photos/canon-5d-mark-iii/wall/009.jpg" width="1800" height="1200" alt="A young man in a red jacket in front of a bank of orange flowers." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/canon-5d-mark-iii/008.jpg" style="--r:1.5000" data-w="2400" data-h="1600"><img src="images/photos/canon-5d-mark-iii/wall/008.jpg" width="1800" height="1200" alt="A young man in a black and grey shirt sits on a hillside above the city." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/canon-5d-mark-iii/007.jpg" style="--r:1.5000" data-w="2400" data-h="1600"><img src="images/photos/canon-5d-mark-iii/wall/007.jpg" width="1800" height="1200" alt="A young man in a black T-shirt stands against a chain-link fence." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/canon-5d-mark-iii/006.jpg" style="--r:0.6667" data-w="1600" data-h="2400"><img src="images/photos/canon-5d-mark-iii/wall/006.jpg" width="800" height="1200" alt="A young man crouches on a rooftop planter in front of an apartment tower." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/canon-5d-mark-iii/005.jpg" style="--r:1.5000" data-w="2400" data-h="1600"><img src="images/photos/canon-5d-mark-iii/wall/005.jpg" width="1800" height="1200" alt="A man in a cap and glasses stands in a bare room." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/canon-5d-mark-iii/004.jpg" style="--r:1.5000" data-w="2400" data-h="1600"><img src="images/photos/canon-5d-mark-iii/wall/004.jpg" width="1800" height="1200" alt="A young man in a green jacket sits on a couch beside a shelf of bottles." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/canon-5d-mark-iii/003.jpg" style="--r:1.5000" data-w="2400" data-h="1600"><img src="images/photos/canon-5d-mark-iii/wall/003.jpg" width="1800" height="1200" alt="A young man in a black suit and tie gestures toward the camera in a kitchen." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/canon-5d-mark-iii/002.jpg" style="--r:1.5000" data-w="2400" data-h="1600"><img src="images/photos/canon-5d-mark-iii/wall/002.jpg" width="1800" height="1200" alt="A young man in a beanie sits on a sandstone bluff above the coast." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/canon-5d-mark-iii/001.jpg" style="--r:1.5000" data-w="2313" data-h="1542"><img src="images/photos/canon-5d-mark-iii/wall/001.jpg" width="1800" height="1200" alt="A woman with her hair tied up stands at the rim of a wide red canyon." loading="lazy" decoding="async"></a>
+    </section>
+    <section class="cam" id="ricoh-gr-ii" aria-labelledby="h-ricoh-gr-ii" data-name="Ricoh GR II">
+      <header class="plate">
+        <h2 id="h-ricoh-gr-ii">Ricoh<br>GR II</h2>
+        <p>5 photographs</p>
+      </header>
+      <a class="ph" href="images/photos/ricoh-gr-ii/022.jpg" style="--r:1.3375" data-w="2400" data-h="1794"><img src="images/photos/ricoh-gr-ii/wall/022.jpg" width="1605" height="1200" alt="Black and white: a pier with a Ferris wheel over the ocean." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/ricoh-gr-ii/021.jpg" style="--r:1.3333" data-w="2400" data-h="1800"><img src="images/photos/ricoh-gr-ii/wall/021.jpg" width="1600" height="1200" alt="Black and white: a beach and shoreline seen from over the water." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/ricoh-gr-ii/020.jpg" style="--r:1.3375" data-w="2400" data-h="1794"><img src="images/photos/ricoh-gr-ii/wall/020.jpg" width="1605" height="1200" alt="Black and white: a young man in a bucket hat looks back over his shoulder on a busy pier." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/ricoh-gr-ii/018.jpg" style="--r:1.3333" data-w="2400" data-h="1800"><img src="images/photos/ricoh-gr-ii/wall/018.jpg" width="1600" height="1200" alt="Red lanterns strung between brick apartment buildings at dusk." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/ricoh-gr-ii/017.jpg" style="--r:1.3333" data-w="2400" data-h="1800"><img src="images/photos/ricoh-gr-ii/wall/017.jpg" width="1600" height="1200" alt="A person walks through a courtyard strung with red lanterns." loading="lazy" decoding="async"></a>
+    </section>
+    <section class="cam" id="polaroid" aria-labelledby="h-polaroid" data-name="Polaroid">
+      <header class="plate">
+        <h2 id="h-polaroid">Polaroid</h2>
+        <p>2 photographs</p>
+      </header>
+      <a class="ph" href="images/photos/polaroid/045.jpg" style="--r:0.8083" data-w="1018" data-h="1259"><img src="images/photos/polaroid/wall/045.jpg" width="970" height="1200" alt="Instant print: a man in a baseball shirt looks down, smiling, on a street." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/polaroid/044.jpg" style="--r:0.8208" data-w="1036" data-h="1262"><img src="images/photos/polaroid/wall/044.jpg" width="985" height="1200" alt="Instant print: a man in profile in a dim room." loading="lazy" decoding="async"></a>
+    </section>
+    <section class="cam" id="film" aria-labelledby="h-film" data-name="Film">
+      <header class="plate">
+        <h2 id="h-film">Film</h2>
+        <p>7 photographs</p>
+      </header>
+      <a class="ph" href="images/photos/film/068.jpg" style="--r:1.4918" data-w="1186" data-h="795"><img src="images/photos/film/wall/068.jpg" width="1186" height="795" alt="A sidewalk slab stamped &quot;City of L.A.&quot; with fallen leaves." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/film/055.jpg" style="--r:1.4557" data-w="1610" data-h="1106"><img src="images/photos/film/wall/055.jpg" width="1610" height="1106" alt="Black and white: a brick wall with an exit sign beside a bright window." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/film/054.jpg" style="--r:1.4785" data-w="1647" data-h="1114"><img src="images/photos/film/wall/054.jpg" width="1647" height="1114" alt="Black and white: a dark corridor with light at the far door." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/film/051.jpg" style="--r:1.5553" data-w="815" data-h="524"><img src="images/photos/film/wall/051.jpg" width="815" height="524" alt="Black and white: commuter trains in a rail yard at night." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/film/046.jpg" style="--r:1.5183" data-w="2400" data-h="1581"><img src="images/photos/film/wall/046.jpg" width="1822" height="1200" alt="Black and white: a lit &quot;Union Station&quot; sign over a dark platform." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/film/041.jpg" style="--r:1.5017" data-w="2199" data-h="1464"><img src="images/photos/film/wall/041.jpg" width="1802" height="1200" alt="A &quot;Dig Alert Site&quot; sign standing on a dirt lot beside a road." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/film/040.jpg" style="--r:1.5250" data-w="2232" data-h="1464"><img src="images/photos/film/wall/040.jpg" width="1830" height="1200" alt="A curb stencilled &quot;Hipster go home&quot; under chain-link shadows." loading="lazy" decoding="async"></a>
+    </section>
+    <section class="cam" id="canon-60d" aria-labelledby="h-canon-60d" data-name="Canon 60D">
+      <header class="plate">
+        <h2 id="h-canon-60d">Canon<br>60D</h2>
+        <p>12 photographs</p>
+      </header>
+      <a class="ph" href="images/photos/canon-60d/086.jpg" style="--r:1.5000" data-w="2400" data-h="1600"><img src="images/photos/canon-60d/wall/086.jpg" width="1800" height="1200" alt="A boy in a white tank top looks down in a sunny yard." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/canon-60d/085.jpg" style="--r:1.5000" data-w="2400" data-h="1600"><img src="images/photos/canon-60d/wall/085.jpg" width="1800" height="1200" alt="A little girl with curly hair laughs in sunlight." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/canon-60d/084.jpg" style="--r:1.5000" data-w="2400" data-h="1600"><img src="images/photos/canon-60d/wall/084.jpg" width="1800" height="1200" alt="A boy leans on a wall and looks at the camera." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/canon-60d/083.jpg" style="--r:1.5000" data-w="2400" data-h="1600"><img src="images/photos/canon-60d/wall/083.jpg" width="1800" height="1200" alt="Black and white: a young man in a T-shirt looks to the side." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/canon-60d/082.jpg" style="--r:1.5000" data-w="2400" data-h="1600"><img src="images/photos/canon-60d/wall/082.jpg" width="1800" height="1200" alt="Portrait of a young man in a black T-shirt against a blurred blue background." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/canon-60d/081.jpg" style="--r:1.5000" data-w="2400" data-h="1600"><img src="images/photos/canon-60d/wall/081.jpg" width="1800" height="1200" alt="A man in a blue sweater smiles, seated in a shop." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/canon-60d/080.jpg" style="--r:1.5000" data-w="2400" data-h="1600"><img src="images/photos/canon-60d/wall/080.jpg" width="1800" height="1200" alt="A young man with curly hair in a plaid shirt." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/canon-60d/078.jpg" style="--r:1.5000" data-w="2400" data-h="1600"><img src="images/photos/canon-60d/wall/078.jpg" width="1800" height="1200" alt="Black and white: a small &quot;Dopeness&quot; sign on a ledge." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/canon-60d/077.jpg" style="--r:1.5000" data-w="2400" data-h="1600"><img src="images/photos/canon-60d/wall/077.jpg" width="1800" height="1200" alt="A man in a cap walks away down a street at night." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/canon-60d/069.jpg" style="--r:1.5000" data-w="2400" data-h="1600"><img src="images/photos/canon-60d/wall/069.jpg" width="1800" height="1200" alt="Black and white: close portrait of a young man in glasses." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/canon-60d/043.jpg" style="--r:0.6667" data-w="1600" data-h="2400"><img src="images/photos/canon-60d/wall/043.jpg" width="800" height="1200" alt="A man in a cap stands in a lit doorway at night." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/canon-60d/042.jpg" style="--r:0.6667" data-w="1600" data-h="2400"><img src="images/photos/canon-60d/wall/042.jpg" width="800" height="1200" alt="Black and white: a man in a cap and graphic T-shirt against a brick wall." loading="lazy" decoding="async"></a>
+    </section>
+    <section class="cam" id="iphone" aria-labelledby="h-iphone" data-name="iPhone">
+      <header class="plate">
+        <h2 id="h-iphone">iPhone</h2>
+        <p>34 photographs</p>
+      </header>
+      <a class="ph" href="images/photos/iphone/098.jpg" style="--r:1.0000" data-w="612" data-h="612"><img src="images/photos/iphone/wall/098.jpg" width="612" height="612" alt="Black and white: a view through a dark concrete opening to a railing and a building." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/iphone/097.jpg" style="--r:0.7500" data-w="1200" data-h="1600"><img src="images/photos/iphone/wall/097.jpg" width="900" height="1200" alt="A grassy slope with a house at the top." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/iphone/096.jpg" style="--r:0.7500" data-w="1200" data-h="1600"><img src="images/photos/iphone/wall/096.jpg" width="900" height="1200" alt="Sun and clouds in a blue sky." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/iphone/095.jpg" style="--r:1.0000" data-w="612" data-h="612"><img src="images/photos/iphone/wall/095.jpg" width="612" height="612" alt="An elevator door under a ceiling light." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/iphone/094.jpg" style="--r:1.0000" data-w="500" data-h="500"><img src="images/photos/iphone/wall/094.jpg" width="500" height="500" alt="A drinking fountain on a blank yellow wall." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/iphone/093.jpg" style="--r:1.0000" data-w="612" data-h="612"><img src="images/photos/iphone/wall/093.jpg" width="612" height="612" alt="A hazy view over a city toward a hill." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/iphone/092.jpg" style="--r:1.0000" data-w="612" data-h="612"><img src="images/photos/iphone/wall/092.jpg" width="612" height="612" alt="Glass doors of a building, lit warm inside." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/iphone/091.jpg" style="--r:1.0000" data-w="612" data-h="612"><img src="images/photos/iphone/wall/091.jpg" width="612" height="612" alt="Apartment balconies in a vignetted frame." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/iphone/089.jpg" style="--r:1.0000" data-w="1200" data-h="1200"><img src="images/photos/iphone/wall/089.jpg" width="1200" height="1200" alt="Black and white: an empty lobby with vending machines." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/iphone/088.jpg" style="--r:0.8433" data-w="1079" data-h="1280"><img src="images/photos/iphone/wall/088.jpg" width="1012" height="1200" alt="Black and white: a tree shading a courtyard." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/iphone/087.jpg" style="--r:0.8225" data-w="1053" data-h="1280"><img src="images/photos/iphone/wall/087.jpg" width="987" height="1200" alt="A river lined with trees, in a white instant-film border." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/iphone/053.jpg" style="--r:0.7500" data-w="1800" data-h="2400"><img src="images/photos/iphone/wall/053.jpg" width="900" height="1200" alt="Railroad tracks and a field at dusk." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/iphone/052.jpg" style="--r:0.7500" data-w="1800" data-h="2400"><img src="images/photos/iphone/wall/052.jpg" width="900" height="1200" alt="A gravel lot beside railroad tracks under a blue sky." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/iphone/050.jpg" style="--r:0.7500" data-w="1800" data-h="2400"><img src="images/photos/iphone/wall/050.jpg" width="900" height="1200" alt="A guardrail and apartment buildings blurred from a moving car." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/iphone/049.jpg" style="--r:1.3333" data-w="1280" data-h="960"><img src="images/photos/iphone/wall/049.jpg" width="1280" height="960" alt="Black and white: looking up through a steel structure." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/iphone/048.jpg" style="--r:0.7500" data-w="1800" data-h="2400"><img src="images/photos/iphone/wall/048.jpg" width="900" height="1200" alt="A narrow outdoor corridor between buildings." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/iphone/047.jpg" style="--r:0.7500" data-w="1800" data-h="2400"><img src="images/photos/iphone/wall/047.jpg" width="900" height="1200" alt="A bare tree in a planter against a wall, a ladder beside it." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/iphone/039.jpg" style="--r:0.7500" data-w="1800" data-h="2400"><img src="images/photos/iphone/wall/039.jpg" width="900" height="1200" alt="A lit corner in darkness." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/iphone/038.jpg" style="--r:0.7500" data-w="1800" data-h="2400"><img src="images/photos/iphone/wall/038.jpg" width="900" height="1200" alt="Black and white: a tree and a bench under a streetlight in fog." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/iphone/037.jpg" style="--r:0.7500" data-w="1800" data-h="2400"><img src="images/photos/iphone/wall/037.jpg" width="900" height="1200" alt="Black and white: a bright light flaring in the night sky." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/iphone/036.jpg" style="--r:0.7500" data-w="1800" data-h="2400"><img src="images/photos/iphone/wall/036.jpg" width="900" height="1200" alt="A dark landscape with a faint glow on the horizon." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/iphone/035.jpg" style="--r:0.7500" data-w="1800" data-h="2400"><img src="images/photos/iphone/wall/035.jpg" width="900" height="1200" alt="A liquor store at night, blurred from a passing car." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/iphone/034.jpg" style="--r:0.7500" data-w="1800" data-h="2400"><img src="images/photos/iphone/wall/034.jpg" width="900" height="1200" alt="Black and white: a foggy hillside with trees and faint lights." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/iphone/033.jpg" style="--r:0.7500" data-w="1800" data-h="2400"><img src="images/photos/iphone/wall/033.jpg" width="900" height="1200" alt="Dim light through trees at night." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/iphone/032.jpg" style="--r:0.7500" data-w="1800" data-h="2400"><img src="images/photos/iphone/wall/032.jpg" width="900" height="1200" alt="Sparks of light on dark ground." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/iphone/031.jpg" style="--r:0.7500" data-w="1800" data-h="2400"><img src="images/photos/iphone/wall/031.jpg" width="900" height="1200" alt="A door ajar in a dark room." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/iphone/030.jpg" style="--r:0.7500" data-w="1800" data-h="2400"><img src="images/photos/iphone/wall/030.jpg" width="900" height="1200" alt="Black and white: a car on a street at night under a streetlight." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/iphone/029.jpg" style="--r:0.7500" data-w="1800" data-h="2400"><img src="images/photos/iphone/wall/029.jpg" width="900" height="1200" alt="A hand in near darkness." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/iphone/028.jpg" style="--r:1.0000" data-w="2400" data-h="2400"><img src="images/photos/iphone/wall/028.jpg" width="1200" height="1200" alt="An empty parking lot at night with a lit storefront." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/iphone/027.jpg" style="--r:0.5625" data-w="750" data-h="1334"><img src="images/photos/iphone/wall/027.jpg" width="675" height="1200" alt="A figure silhouetted against purple light." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/iphone/026.jpg" style="--r:0.5625" data-w="750" data-h="1334"><img src="images/photos/iphone/wall/026.jpg" width="675" height="1200" alt="Faint lit shapes in the dark." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/iphone/025.jpg" style="--r:0.5625" data-w="750" data-h="1334"><img src="images/photos/iphone/wall/025.jpg" width="675" height="1200" alt="Black and white: close portrait of a man with curly hair, half his face in frame." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/iphone/024.jpg" style="--r:0.7500" data-w="1800" data-h="2400"><img src="images/photos/iphone/wall/024.jpg" width="900" height="1200" alt="A small lit box in a dark yard." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/iphone/023.jpg" style="--r:0.7500" data-w="1800" data-h="2400"><img src="images/photos/iphone/wall/023.jpg" width="900" height="1200" alt="Light through window blinds in a dark room." loading="lazy" decoding="async"></a>
+    </section>
+    <section class="cam" id="nikon-p90" aria-labelledby="h-nikon-p90" data-name="Nikon P90">
+      <header class="plate">
+        <h2 id="h-nikon-p90">Nikon<br>P90</h2>
+        <p>12 photographs</p>
+      </header>
+      <a class="ph" href="images/photos/nikon-p90/108.jpg" style="--r:1.6000" data-w="1280" data-h="800"><img src="images/photos/nikon-p90/wall/108.jpg" width="1280" height="800" alt="Pink and white flowers, close up." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/nikon-p90/107.jpg" style="--r:1.6000" data-w="1280" data-h="800"><img src="images/photos/nikon-p90/wall/107.jpg" width="1280" height="800" alt="Downtown Los Angeles beyond a neighborhood, under a yellow sky." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/nikon-p90/106.jpg" style="--r:1.6000" data-w="1280" data-h="800"><img src="images/photos/nikon-p90/wall/106.jpg" width="1280" height="800" alt="The downtown Los Angeles skyline against an orange sunset." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/nikon-p90/105.jpg" style="--r:1.3333" data-w="2400" data-h="1800"><img src="images/photos/nikon-p90/wall/105.jpg" width="1600" height="1200" alt="A tabby kitten sitting on a dirt path." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/nikon-p90/104.jpg" style="--r:1.3333" data-w="2400" data-h="1800"><img src="images/photos/nikon-p90/wall/104.jpg" width="1600" height="1200" alt="Black and white: a spider in its web." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/nikon-p90/103.jpg" style="--r:1.3333" data-w="2400" data-h="1800"><img src="images/photos/nikon-p90/wall/103.jpg" width="1600" height="1200" alt="A green hillside with wildflowers." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/nikon-p90/102.jpg" style="--r:1.3333" data-w="2400" data-h="1800"><img src="images/photos/nikon-p90/wall/102.jpg" width="1600" height="1200" alt="Blurred lights and glare through a dirty window." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/nikon-p90/101.jpg" style="--r:1.3333" data-w="2400" data-h="1800"><img src="images/photos/nikon-p90/wall/101.jpg" width="1600" height="1200" alt="Black and white: close view of a rough concrete edge." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/nikon-p90/100.jpg" style="--r:1.3333" data-w="2400" data-h="1800"><img src="images/photos/nikon-p90/wall/100.jpg" width="1600" height="1200" alt="Black and white: a bird on a sidewalk beside a pole." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/nikon-p90/099.jpg" style="--r:1.3333" data-w="720" data-h="540"><img src="images/photos/nikon-p90/wall/099.jpg" width="720" height="540" alt="Tall dry grass on a hill above a hazy valley." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/nikon-p90/090.jpg" style="--r:1.3333" data-w="2400" data-h="1800"><img src="images/photos/nikon-p90/wall/090.jpg" width="1600" height="1200" alt="A sunset seen through a window screen." loading="lazy" decoding="async"></a>
+      <a class="ph" href="images/photos/nikon-p90/079.jpg" style="--r:1.3333" data-w="1280" data-h="960"><img src="images/photos/nikon-p90/wall/079.jpg" width="1280" height="960" alt="The full moon against a black sky." loading="lazy" decoding="async"></a>
+    </section>
+    <footer class="end">
+      <p class="sign">Eddie<br>Cisneros</p>
+      <a class="text-button" href="#fujifilm-x100vi">Back to the start</a>
+    </footer>
+  </main>
+
+  <nav class="map" aria-label="Cameras">
+    <a href="#fujifilm-x100vi" style="--n:2">Fujifilm X100VI</a>
+    <a href="#fujifilm-x100v" style="--n:16">Fujifilm X100V</a>
+    <a href="#canon-5d-mark-iii" style="--n:17">Canon 5D Mark III</a>
+    <a href="#ricoh-gr-ii" style="--n:5">Ricoh GR II</a>
+    <a href="#polaroid" style="--n:2">Polaroid</a>
+    <a href="#film" style="--n:7">Film</a>
+    <a href="#canon-60d" style="--n:12">Canon 60D</a>
+    <a href="#iphone" style="--n:34">iPhone</a>
+    <a href="#nikon-p90" style="--n:12">Nikon P90</a>
+    <span class="here" aria-hidden="true"></span>
+  </nav>
+
+  <dialog id="viewer" class="viewer" aria-label="Photograph">
+    <p class="viewer-where"><strong id="viewer-cam"></strong> <span id="viewer-count"></span></p>
+    <div class="viewer-controls">
+      <button id="viewer-prev" class="icon-button" type="button" aria-label="Previous photograph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button id="viewer-next" class="icon-button" type="button" aria-label="Next photograph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button id="viewer-close" class="text-button" type="button">Close</button>
+    </div>
+  </dialog>
+
+  <script src="lights.js" defer></script>
+  <script src="site.js" defer></script>
 </body>
 </html>

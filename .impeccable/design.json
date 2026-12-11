@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T22:45:00-08:00",
+  "title": "Design System: Eddie Cisneros",
+  "extensions": {
+    "colorMeta": {
+      "wall": { "role": "neutral", "displayName": "Wall", "canonical": "light-dark(#e9e8e3, #121211)", "tonalRamp": ["#121211", "#2b2b29", "#474743", "#65645f", "#84837d", "#a5a49e", "#c8c7c1", "#e9e8e3"] },
+      "wall-dark": { "role": "neutral", "displayName": "Wall, lights off", "canonical": "#121211", "tonalRamp": ["#121211", "#2b2b29", "#474743", "#65645f", "#84837d", "#a5a49e", "#c8c7c1", "#e9e8e3"] },
+      "lettering": { "role": "neutral", "displayName": "Lettering", "canonical": "light-dark(#141414, #ecebe6)", "tonalRamp": ["#141414", "#2e2e2d", "#4a4a48", "#686764", "#878682", "#a8a7a2", "#cac9c4", "#ecebe6"] },
+      "lettering-dark": { "role": "neutral", "displayName": "Lettering, lights off", "canonical": "#ecebe6", "tonalRamp": ["#141414", "#2e2e2d", "#4a4a48", "#686764", "#878682", "#a8a7a2", "#cac9c4", "#ecebe6"] },
+      "small-text": { "role": "neutral", "displayName": "Small Text", "canonical": "light-dark(#5b5b57, #a3a29c)", "tonalRamp": ["#1d1d1b", "#343432", "#4a4a47", "#5b5b57", "#7b7a75", "#a3a29c", "#c9c8c2", "#eeede8"] },
+      "small-text-dark": { "role": "neutral", "displayName": "Small Text, lights off", "canonical": "#a3a29c", "tonalRamp": ["#1d1d1b", "#343432", "#4a4a47", "#5b5b57", "#7b7a75", "#a3a29c", "#c9c8c2", "#eeede8"] },
+      "map-line": { "role": "neutral", "displayName": "Map Line", "canonical": "light-dark(#807f79, #6b6a65)", "tonalRamp": ["#1c1c1a", "#383835", "#52514d", "#6b6a65", "#807f79", "#a09f99", "#c6c5bf", "#eeede8"] },
+      "map-line-dark": { "role": "neutral", "displayName": "Map Line, lights off", "canonical": "#6b6a65", "tonalRamp": ["#1c1c1a", "#383835", "#52514d", "#6b6a65", "#807f79", "#a09f99", "#c6c5bf", "#eeede8"] },
+      "hold": { "role": "neutral", "displayName": "Hold", "canonical": "light-dark(#dcdbd5, #1d1d1b)", "tonalRamp": ["#1d1d1b", "#363633", "#51514d", "#6e6d68", "#8c8b85", "#abaaa4", "#c4c3bd", "#dcdbd5"] },
+      "hold-dark": { "role": "neutral", "displayName": "Hold, lights off", "canonical": "#1d1d1b", "tonalRamp": ["#1d1d1b", "#363633", "#51514d", "#6e6d68", "#8c8b85", "#abaaa4", "#c4c3bd", "#dcdbd5"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Camera names and the closing signature, uppercase, sized from wall height. clamp(3.5rem, 21vw, 11rem) on the turned wall." },
+      "title": { "displayName": "Title", "purpose": "The name, top left." },
+      "count": { "displayName": "Count", "purpose": "Photo count under a camera name, in Small Text. 1.0625rem on the turned wall." },
+      "body": { "displayName": "Body", "purpose": "Text buttons (line-height 1) and the viewer caption (tabular figures)." },
+      "label": { "displayName": "Label", "purpose": "Map segments; weight 700 when current." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "step", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Easing of the photograph growing into the viewer (--step)." },
+      { "name": "grow-duration", "value": "0.45s", "purpose": "Shared view transition of the clicked photograph (::view-transition-group(shot))." },
+      { "name": "root-fade-duration", "value": "0.25s", "purpose": "Cross-fade of the rest of the page during the grow." },
+      { "name": "colour-duration", "value": "0.2s", "purpose": "Colour change on text buttons, icon buttons and map segments." },
+      { "name": "whole-frame-step", "value": "scrollTo behavior: smooth", "purpose": "Arrow keys land on the next plate, photograph or end; instant under reduced motion." },
+      { "name": "reduced-motion", "value": "animation: none; transition: none", "purpose": "prefers-reduced-motion: reduce turns off view transitions, colour transitions and smooth scrolling." }
+    ],
+    "breakpoints": [
+      { "name": "turned-wall", "value": "(max-width: 760px), (max-aspect-ratio: 1/1)" },
+      { "name": "short-screen", "value": "(max-height: 560px)" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Text Button",
+      "kind": "button",
+      "refersTo": "text-button",
+      "description": "Plain words that act: the lights switch, Back to the start, Close.",
+      "html": "<button class=\"ds-text-button\" type=\"button\">Lights off</button>",
+      "css": ".ds-text-button { padding: 12px; border: 0; background: none; color: var(--muted, #5b5b57); font: 500 1rem/1 \"Sofia Sans\", system-ui, sans-serif; cursor: pointer; transition: color 0.2s; } .ds-text-button:hover, .ds-text-button:active { color: var(--ink, #141414); } .ds-text-button:focus-visible { outline: 2px solid var(--ink, #141414); outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { .ds-text-button { transition: none; } }"
+    },
+    {
+      "name": "Icon Button",
+      "kind": "button",
+      "refersTo": "icon-button",
+      "description": "Previous and next in the viewer: a bare 44px chevron.",
+      "html": "<button class=\"ds-icon-button\" type=\"button\" aria-label=\"Previous photograph\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M15 5l-7 7 7 7\"/></svg></button><button class=\"ds-icon-button\" type=\"button\" aria-label=\"Next photograph\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 5l7 7-7 7\"/></svg></button>",
+      "css": ".ds-icon-button { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--muted, #5b5b57); cursor: pointer; transition: color 0.2s; } .ds-icon-button:hover, .ds-icon-button:active { color: var(--ink, #141414); } .ds-icon-button:focus-visible { outline: 2px solid var(--ink, #141414); outline-offset: 3px; } .ds-icon-button svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: square; } @media (prefers-reduced-motion: reduce) { .ds-icon-button { transition: none; } }"
+    },
+    {
+      "name": "The Map",
+      "kind": "nav",
+      "refersTo": "map-segment",
+      "description": "The scrollbar: seven segments sized to each camera's stretch of the wall, with a thick bar on the part in view.",
+      "html": "<nav class=\"ds-map\" aria-label=\"Cameras\"><a href=\"#\" style=\"--n:17\" aria-current=\"true\">Canon 5D Mark III</a><a href=\"#\" style=\"--n:5\">Ricoh GR II</a><a href=\"#\" style=\"--n:2\">Polaroid</a><a href=\"#\" style=\"--n:7\">Film</a><a href=\"#\" style=\"--n:12\">Canon 60D</a><a href=\"#\" style=\"--n:34\">iPhone</a><a href=\"#\" style=\"--n:12\">Nikon P90</a><span class=\"ds-here\" aria-hidden=\"true\"></span></nav>",
+      "css": ".ds-map { position: relative; display: flex; gap: 8px; user-select: none; cursor: grab; font-family: \"Sofia Sans\", system-ui, sans-serif; } .ds-map:active { cursor: grabbing; } .ds-map a { flex: var(--n) 0 0; min-width: max-content; padding: 12px 10px 22px 0; border-top: 1.5px solid var(--line, #807f79); color: var(--muted, #5b5b57); font-size: 0.9375rem; font-weight: 500; line-height: 1.15; text-decoration: none; white-space: nowrap; transition: color 0.2s; } .ds-map a:hover, .ds-map a[aria-current] { color: var(--ink, #141414); } .ds-map a[aria-current] { font-weight: 700; } .ds-map a:focus-visible { outline: 2px solid var(--ink, #141414); outline-offset: 0; } .ds-here { position: absolute; top: 0; left: 0; width: 64px; height: 5px; background: var(--ink, #141414); pointer-events: none; } @media (prefers-reduced-motion: reduce) { .ds-map a { transition: none; } }"
+    },
+    {
+      "name": "Camera Plate",
+      "kind": "custom",
+      "refersTo": "camera-plate",
+      "description": "A camera's name lettered on the wall with its photo count, where that camera's stretch begins.",
+      "html": "<header class=\"ds-plate\"><h2>Canon<br>5D Mark III</h2><p>17 photographs</p></header>",
+      "css": ".ds-plate { --ds-h: 320px; display: flex; flex-direction: column; justify-content: flex-end; height: var(--ds-h); color: var(--ink, #141414); } .ds-plate h2 { margin: 0; font: 800 calc(var(--ds-h) * 0.22) / 0.82 \"Sofia Sans Extra Condensed\", \"Arial Narrow\", sans-serif; letter-spacing: -0.005em; text-transform: uppercase; white-space: nowrap; } .ds-plate p { margin: calc(var(--ds-h) * 0.036) 0 0; color: var(--muted, #5b5b57); font: 500 1.1875rem/1 \"Sofia Sans\", system-ui, sans-serif; }"
+    },
+    {
+      "name": "Photograph",
+      "kind": "custom",
+      "refersTo": "photo",
+      "description": "A frame on the wall: full wall height, its own aspect ratio, nothing around it. Shown here in its Hold state.",
+      "html": "<div class=\"ds-row\"><a class=\"ds-ph\" href=\"#\" style=\"--r:1.5\" aria-label=\"Landscape frame\"></a><a class=\"ds-ph\" href=\"#\" style=\"--r:0.6667\" aria-label=\"Portrait frame\"></a><a class=\"ds-ph\" href=\"#\" style=\"--r:1\" aria-label=\"Square frame\"></a></div>",
+      "css": ".ds-row { display: flex; gap: 10px; height: 200px; } .ds-ph { display: block; flex: none; height: 100%; aspect-ratio: var(--r); background: var(--hold, #dcdbd5); cursor: zoom-in; } .ds-ph:focus-visible { outline: 2px solid var(--ink, #141414); outline-offset: 4px; }"
+    },
+    {
+      "name": "Viewer Bar",
+      "kind": "custom",
+      "refersTo": "viewer",
+      "description": "The one row under the large photograph: camera and position on the left, previous, next and Close on the right.",
+      "html": "<div class=\"ds-viewer-bar\"><p class=\"ds-where\"><strong>Canon 5D Mark III</strong> <span>3 / 17</span></p><div class=\"ds-controls\"><button class=\"ds-vb-icon\" type=\"button\" aria-label=\"Previous photograph\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M15 5l-7 7 7 7\"/></svg></button><button class=\"ds-vb-icon\" type=\"button\" aria-label=\"Next photograph\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 5l7 7-7 7\"/></svg></button><button class=\"ds-vb-text\" type=\"button\">Close</button></div></div>",
+      "css": ".ds-viewer-bar { display: flex; justify-content: space-between; align-items: center; height: 76px; background: var(--ground, #e9e8e3); font: 500 1rem/1.3 \"Sofia Sans\", system-ui, sans-serif; } .ds-where { margin: 0; color: var(--muted, #5b5b57); font-variant-numeric: tabular-nums; } .ds-where strong { margin-right: 0.6em; color: var(--ink, #141414); font-weight: 700; } .ds-controls { display: flex; align-items: center; gap: 4px; } .ds-vb-icon, .ds-vb-text { border: 0; background: none; color: var(--muted, #5b5b57); cursor: pointer; transition: color 0.2s; } .ds-vb-icon { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; } .ds-vb-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: square; } .ds-vb-text { margin-left: 8px; padding: 12px; font: 500 1rem/1 \"Sofia Sans\", system-ui, sans-serif; } .ds-vb-icon:hover, .ds-vb-text:hover, .ds-vb-icon:active, .ds-vb-text:active { color: var(--ink, #141414); } .ds-vb-icon:focus-visible, .ds-vb-text:focus-visible { outline: 2px solid var(--ink, #141414); outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Long Wall",
+    "overview": "The site is one long gallery wall walked sideways. Each camera's name is lettered large on the wall where its stretch begins, and its photographs hang after it at one shared height. The owner chose this look on a decision page after rejecting a colour box shelf, a light table and a plain white grid.\n\nEverything that is not a photograph is paint or lettering on the wall: a flat ground, near-black type, one grey for small text. There is no accent colour, no card, no frame, no shadow and no rounded corner. The photographs are the only colour.\n\nOne device does the navigating: the map along the bottom is the scrollbar. Its seven segments are as long as each camera's real stretch of the wall, and a thick bar shows the part in view.",
+    "keyCharacteristics": [
+      "One wall, one row, one shared hanging height.",
+      "Camera names as wall lettering, bottom-aligned with the photographs.",
+      "No accent colour; light and dark grounds only.",
+      "The map is the scrollbar.",
+      "Steps land on whole frames.",
+      "On narrow or portrait screens the wall turns 90 degrees and runs down the page."
+    ],
+    "rules": [
+      { "name": "The Only Colour Rule", "body": "The photographs are the only colour. No accent, no tint, no coloured state; a control shows hover or \"current\" by moving from Small Text to Lettering.", "section": "colors" },
+      { "name": "The Lights Rule", "body": "Dark and light are the same wall with the lights off or on. The ground follows the system preference; the \"Lights off / Lights on\" text button overrides it through `data-theme` on the root and remembers the choice.", "section": "colors" },
+      { "name": "The Sign Painter Rule", "body": "Display type is measured against the wall (`--h`), like lettering painted beside the work. It never appears as a heading inside a block of text.", "section": "typography" },
+      { "name": "The Bare Wall Rule", "body": "A photograph hangs with nothing around it: no card, border, shadow, radius or caption. Its edge is the edge of the picture.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do hang every photograph at the full wall height (`--h`) at its own aspect ratio, 10px from the next.",
+      "Do start each camera with its name in Sofia Sans Extra Condensed 800 caps at 0.22 of wall height, bottom-aligned with the photographs.",
+      "Do keep every control as plain text or a bare 44px chevron that goes from Small Text to Lettering on hover.",
+      "Do size each map segment to its camera's real stretch of the wall and keep the 5px bar in step with the scroll.",
+      "Do land every step on a whole frame.",
+      "Do define any new colour as a `light-dark()` pair so the lights switch keeps working.",
+      "Do turn the wall 90 degrees at max-width 760px or aspect ratio 1/1 and keep each frame no taller than the screen above the map.",
+      "Do switch transitions off under `prefers-reduced-motion: reduce`."
+    ],
+    "donts": [
+      "Don't add an accent colour. The photographs are the only colour.",
+      "Don't put a card, border, shadow, rounded corner or caption on a photograph.",
+      "Don't crop a photograph to fit a slot; the slot takes the photograph's shape.",
+      "Don't lay the photographs out as a thumbnail grid under a text menu, a colour box shelf or a light table. The owner rejected all three.",
+      "Don't make the wall lettering larger than 0.22 of wall height; at 0.34 the first photo was cut off.",
+      "Don't add a second navigation. Camera is the only navigation and the map is it.",
+      "Don't show a native scrollbar beside the map when scripts are running.",
+      "Don't write copy the owner did not write: no bio, captions, dates or titles."
+    ]
+  }
+}
