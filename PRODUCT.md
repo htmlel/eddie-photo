@@ -29,7 +29,7 @@ Static HTML, CSS and JavaScript in the GitHub repo htmlel/eddie-photo, served by
 - No book, no page-flip, no on-page editing or publishing tools.
 - The photos carry no camera metadata and no titles or captions; the camera grouping lives in the folder each photo sits in and in `index.html`.
 - Photos are mixed orientation: mostly 3:2 landscape, plus 3:4 and tall phone frames, squares, and scanned instant prints with their own borders.
-- An about page (`about.html`) shows a portrait of Eddie and his name. Its words are undecided: no bio, contact or links until Eddie writes them.
+- An about page (`about.html`) shows a portrait of Eddie, his name, and his own words: he lives in Los Angeles and likes street photography, portraits and sometimes landscapes. It lists his email and Instagram (@seylum). Nothing else is claimed.
 
 ## Brand Commitments
 
