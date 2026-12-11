@@ -138,7 +138,7 @@ The page is a fixed stage with no page scroll. The wall fills the viewport and s
 - **Between photographs:** 10px.
 - **Between cameras:** clamp(90px, 13vw, 220px).
 - **Plate to first photo:** 0.06 of wall height; count sits 0.036 of wall height under the name.
-- **End of the wall:** a "Back to the start" text button, then 34vw of empty wall. No signature: the name is on the about page.
+- **End of the wall:** the wall stops at the last photograph, with a "Back to the start" text button beside its bottom edge. No signature (the name is on the about page) and no stretch of empty wall.
 - **Short screens** (max-height 560px): top 56px, foot 60px, so the height goes back to the wall.
 - **Turned wall** (max-width 760px, or aspect ratio at most 1/1): the page scrolls down. Photographs stack at full width, never taller than the screen above the map (100dvh minus 96px), 10px apart, 96px between cameras. The top bar is 76px and scrolls away. The map becomes a bottom strip on the wall colour that scrolls sideways.
 
