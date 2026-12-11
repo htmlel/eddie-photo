@@ -94,6 +94,9 @@ body {
 .js .wall { scrollbar-width: none; }
 .js .wall::-webkit-scrollbar { display: none; }
 .wall:focus-visible { outline-offset: -4px; }
+.js .wall { cursor: grab; }
+.wall.is-dragging,
+.wall.is-dragging .ph { cursor: grabbing; user-select: none; -webkit-user-select: none; }
 
 .cam {
   display: flex;

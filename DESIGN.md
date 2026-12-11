@@ -179,6 +179,7 @@ A full-screen dialog on the wall colour. The photograph is centred and contained
 
 ### Motion
 - **Step:** arrow keys move the wall to the next whole frame (plate, photograph or end) with a smooth scroll; quick presses add up.
+- **Drag:** with a mouse the wall can be dragged sideways (grab cursor); on release it settles on the next whole frame in the direction of the drag. A drag never opens a photograph. In the large view, a sideways mouse drag steps to the next or previous photograph, the same as a swipe.
 - **Grow:** a clicked photograph grows from its place on the wall into the viewer as a shared view transition, 0.45s on cubic-bezier(0.16, 1, 0.3, 1), with a 0.25s cross-fade of the rest.
 - **Colour:** controls change colour over 0.2s.
 - **Reduced motion:** view transitions and colour transitions are off and every scroll is instant.

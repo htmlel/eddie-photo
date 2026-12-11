@@ -140,6 +140,37 @@ addEventListener('keydown', (e) => {
 
 end.querySelector('a').addEventListener('click', (e) => { e.preventDefault(); go(0); });
 
+// Drag the wall with a mouse; letting go settles on the next whole frame that way.
+let grab = null;
+let pulled = false; // true for the click that ends a drag, so it does not open a photo
+wall.addEventListener('pointerdown', (e) => {
+  if (!sideways() || e.pointerType !== 'mouse' || e.button !== 0) return;
+  grab = { x: e.clientX, from: wall.scrollLeft, moved: false };
+});
+addEventListener('pointermove', (e) => {
+  if (!grab) return;
+  const dx = e.clientX - grab.x;
+  if (!grab.moved && Math.abs(dx) < 6) return;
+  grab.moved = true;
+  wall.classList.add('is-dragging');
+  wall.scrollLeft = grab.from - dx;
+});
+const letGo = (e) => {
+  if (!grab) return;
+  const { moved, x } = grab;
+  grab = null;
+  if (!moved) return;
+  wall.classList.remove('is-dragging');
+  pulled = true;
+  setTimeout(() => { pulled = false; });
+  aim = null;
+  step(e.clientX < x ? 1 : -1);
+};
+addEventListener('pointerup', letGo);
+addEventListener('pointercancel', letGo);
+wall.addEventListener('click', (e) => { if (pulled) { e.preventDefault(); e.stopPropagation(); } }, true);
+wall.addEventListener('dragstart', (e) => e.preventDefault());
+
 /* ----------------------------------------------------------------- viewer */
 
 const viewer = document.getElementById('viewer');
@@ -194,7 +225,22 @@ photos.forEach((a, i) => a.addEventListener('click', (e) => {
 document.getElementById('viewer-prev').addEventListener('click', () => show(shown - 1));
 document.getElementById('viewer-next').addEventListener('click', () => show(shown + 1));
 document.getElementById('viewer-close').addEventListener('click', close);
-big.addEventListener('click', close);
+big.addEventListener('click', () => { if (!flicked) close(); });
+big.draggable = false;
+
+// Drag sideways with a mouse to step, the same as a swipe.
+let flickX = null;
+let flicked = false;
+viewer.addEventListener('pointerdown', (e) => { flickX = e.pointerType === 'mouse' && e.button === 0 ? e.clientX : null; });
+viewer.addEventListener('pointerup', (e) => {
+  if (flickX === null) return;
+  const dx = e.clientX - flickX;
+  flickX = null;
+  if (Math.abs(dx) < 50) return;
+  flicked = true;
+  setTimeout(() => { flicked = false; });
+  show(shown + (dx < 0 ? 1 : -1));
+});
 viewer.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
 // Swipe sideways to step on touch screens.
 let touchX = null;
