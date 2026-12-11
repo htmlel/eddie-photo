@@ -64,7 +64,7 @@ body {
 .top > * { pointer-events: auto; }
 
 .name { margin: 0; color: inherit; font: 600 1.1875rem/1 "Sofia Sans", system-ui, sans-serif; text-decoration: none; }
-.top-links { display: flex; align-items: center; gap: 40px; }
+.top-links { display: flex; align-items: center; gap: 40px; margin-left: auto; }
 
 .text-button {
   margin: -12px;
