@@ -195,6 +195,7 @@ figure.ph { margin: 0; cursor: auto; } /* the portrait on the about page */
   height: 5px;
   background: var(--ink);
   transform: translateX(var(--x, 0));
+  transition: transform 0.25s ease-out, width 0.25s ease-out;
   pointer-events: none;
 }
 .js .map { cursor: grab; }
@@ -326,5 +327,5 @@ figure.ph { margin: 0; cursor: auto; } /* the portrait on the about page */
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) { animation: none !important; }
-  .text-button, .icon-button, .map a { transition: none; }
+  .text-button, .icon-button, .map a, .here { transition: none; }
 }

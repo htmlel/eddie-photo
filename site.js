@@ -29,14 +29,6 @@ const measure = () => {
   links.forEach((a, i) => a.style.setProperty('--n', Math.round(stops[i + 1] - stops[i])));
 };
 
-// Wall position -> x on the map. Each camera's segment covers exactly that camera's stretch.
-const toMap = (p) => {
-  let i = stops.findLastIndex((s) => p >= s);
-  if (i < 0) return links[0].offsetLeft;
-  if (i >= cams.length) i = cams.length - 1;
-  const t = Math.min(1, (p - stops[i]) / (stops[i + 1] - stops[i]));
-  return links[i].offsetLeft + t * links[i].offsetWidth;
-};
 // x on the map -> wall position.
 const toWall = (x) => {
   let i = links.findLastIndex((a) => x >= a.offsetLeft);
@@ -49,15 +41,13 @@ let current = -1;
 let ready = false; // leave an incoming #camera link alone until the page has settled
 const draw = () => {
   const p = pos();
-  const x0 = toMap(p);
-  const x1 = Math.max(x0 + 14, toMap(p + span() - 2 * lead()));
-  here.style.setProperty('--x', `${x0}px`);
-  here.style.setProperty('--w', `${x1 - x0}px`);
-
   const i = Math.max(0, Math.min(cams.length - 1, stops.findLastIndex((s) => p + span() * 0.3 >= s)));
   if (i === current) return;
   current = i;
   links.forEach((a, n) => (n === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  // The bar covers the whole line of the camera on show (measured after the bold label has moved things).
+  here.style.setProperty('--x', `${links[i].offsetLeft}px`);
+  here.style.setProperty('--w', `${links[i].offsetWidth}px`);
   if (map.scrollWidth > map.clientWidth) map.scrollTo({ left: links[i].offsetLeft - 20, behavior: 'smooth' });
   if (ready) history.replaceState(null, '', i ? `#${cams[i].id}` : location.pathname); // a link straight to this camera
 };
