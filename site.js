@@ -120,7 +120,8 @@ const step = (dir) => {
 };
 addEventListener('keydown', (e) => {
   if (viewer.open || e.metaKey || e.ctrlKey || e.altKey) return;
-  if (/^[1-9]$/.test(e.key) && cams[e.key - 1]) return go(stops[e.key - 1]);
+  const n = /^[0-9]$/.test(e.key) ? (+e.key || 10) - 1 : -1; // 1 to 9, then 0 for the tenth camera
+  if (cams[n]) return go(stops[n]);
   if (!sideways()) return;
   if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
   else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }

@@ -27,7 +27,7 @@ def cameras():
 def guess(make, model):
     """Camera slug from metadata, or None. Film and Polaroid scans cannot be told from metadata."""
     m = f'{make} {model}'.lower()
-    for needle, slug in (('x100vi', 'fujifilm-x100vi'), ('x100v', 'fujifilm-x100v'), ('5d mark iii', 'canon-5d-mark-iii'), ('60d', 'canon-60d'), ('iphone', 'iphone'), ('p90', 'nikon-p90')):
+    for needle, slug in (('a1300', 'canon-a1300'), ('x100vi', 'fujifilm-x100vi'), ('x100v', 'fujifilm-x100v'), ('5d mark iii', 'canon-5d-mark-iii'), ('60d', 'canon-60d'), ('iphone', 'iphone'), ('p90', 'nikon-p90')):
         if needle in m:
             return slug
     if re.search(r'\bgr ii\b', m):

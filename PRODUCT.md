@@ -16,7 +16,7 @@ A personal photography site for Eddie Cisneros, a photographer in Los Angeles. I
 
 ## Positioning
 
-The work is organized by camera, not by subject or date: nine cameras from a Nikon P90 point-and-shoot through iPhone, Polaroid, film and a Canon 5D Mark III to the Fujifilm X100V and X100VI. The collection reads as one person's eye moving through different tools over about fifteen years.
+The work is organized by camera, not by subject or date: ten cameras from a Nikon P90 point-and-shoot through iPhone, Polaroid, film and a Canon 5D Mark III to the Fujifilm X100V and X100VI and a Canon PowerShot A1300. The collection reads as one person's eye moving through different tools over about fifteen years.
 
 ## Operating Context
 
@@ -24,7 +24,7 @@ Static HTML, CSS and JavaScript in the GitHub repo htmlel/eddie-photo, served by
 
 ## Capabilities and Constraints
 
-- Camera groups, newest camera first: Fujifilm X100VI (2) and Fujifilm X100V (16), sorted by the camera named in each file's metadata; then, matching the Flickr album names exactly, Canon 5D Mark III (16; one more, the canyon portrait 001, is hidden for now at Eddie's request), Ricoh GR II (6), Polaroid (2), Film (7), Canon 60D (12), iPhone (34), Nikon P90 (12). 107 photos.
+- Camera groups, in Eddie's chosen order: newest camera first by the year it came out, then the three with no single year. Fujifilm X100VI (2), Fujifilm X100V (16), Ricoh GR II (6), Canon 5D Mark III (16; one more, the canyon portrait 001, is hidden for now at Eddie's request), Canon A1300 (1; a PowerShot A1300, lettered short like the 60D and P90), Canon 60D (12), Nikon P90 (12), iPhone (34), Film (7), Polaroid (2). 108 photos. The seven oldest groups match Eddie's Flickr album names; the Fujifilm and A1300 groups were sorted by the camera named in each file's metadata.
 - No concert photos anywhere on the site. This removes the two Flickr shoot albums (TiRon & Ayomari, Flashbang Grenada) and five loose stage shots.
 - No book, no page-flip, no on-page editing or publishing tools.
 - The photos carry no camera metadata and no titles or captions; the camera grouping lives in the folder each photo sits in and in `index.html`.
@@ -38,7 +38,7 @@ Static HTML, CSS and JavaScript in the GitHub repo htmlel/eddie-photo, served by
 
 ## Evidence on Hand
 
-- 107 photographs in `images/photos/<camera>/`, listed in `index.html`.
+- 108 photographs in `images/photos/<camera>/`, listed in `index.html`.
 - `images/favicon-64x64.png`, and a portrait of Eddie at `images/about/eddie-cisneros.jpg`.
 - No bio, captions, dates, client list or press. Do not invent any.
 
