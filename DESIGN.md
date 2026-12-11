@@ -121,7 +121,7 @@ A painted wall and the lettering on it: warm-neutral greys in light and dark, se
 **Body Font:** Sofia Sans variable (fallback system-ui, sans-serif), self-hosted. Everything small is set in it at weight 500.
 
 ### Hierarchy
-- **Display** (800, 0.22 of wall height capped at 9vw, line-height 0.82, tracking -0.005em, uppercase, no wrapping): camera names and the closing signature. On the turned wall it is clamp(3.5rem, 21vw, 11rem). The owner had it reduced from 0.34 of wall height so the first photo shows whole.
+- **Display** (800, 0.22 of wall height capped at 9vw, line-height 0.82, tracking -0.005em, uppercase, no wrapping): camera names, and the name on the about page. On the turned wall it is clamp(3.5rem, 21vw, 11rem). The owner had it reduced from 0.34 of wall height so the first photo shows whole.
 - **Title** (600, 1.1875rem, line-height 1): the name, top left.
 - **Count** (500, 1.1875rem, line-height 1, Small Text): "17 photographs" under a camera name; 1.0625rem on the turned wall.
 - **Body** (500, 1rem, line-height 1.3): text buttons (line-height 1) and the viewer's caption, which uses tabular figures and a weight-700 camera name.
@@ -138,7 +138,7 @@ The page is a fixed stage with no page scroll. The wall fills the viewport and s
 - **Between photographs:** 10px.
 - **Between cameras:** clamp(90px, 13vw, 220px).
 - **Plate to first photo:** 0.06 of wall height; count sits 0.036 of wall height under the name.
-- **End of the wall:** the signature, a "Back to the start" text button, then 34vw of empty wall.
+- **End of the wall:** a "Back to the start" text button, then 34vw of empty wall. No signature: the name is on the about page.
 - **Short screens** (max-height 560px): top 56px, foot 60px, so the height goes back to the wall.
 - **Turned wall** (max-width 760px, or aspect ratio at most 1/1): the page scrolls down. Photographs stack at full width, never taller than the screen above the map (100dvh minus 96px), 10px apart, 96px between cameras. The top bar is 76px and scrolls away. The map becomes a bottom strip on the wall colour that scrolls sideways.
 
