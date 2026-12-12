@@ -1,248 +1,260 @@
-// Eddie Cisneros — the long wall. Without this file the page still scrolls and every photo still opens.
-const wall = document.getElementById('wall');
-const cams = [...wall.querySelectorAll('.cam')];
-const photos = [...wall.querySelectorAll('.ph')];
-const end = wall.querySelector('.end');
-const map = document.querySelector('.map');
-const links = [...map.querySelectorAll('a')];
-const here = map.querySelector('.here');
-const narrow = matchMedia('(max-width: 760px), (max-aspect-ratio: 1/1)');
-const still = matchMedia('(prefers-reduced-motion: reduce)');
+// Eddie Cisneros — the photographs as a photo editor. The camera groups are "folders",
+// each photograph is a frame you switch to. Built from the plain #data gallery, so the
+// page still shows every photo if this script never runs.
 
-// On wide screens the wall runs sideways inside #wall; on narrow ones it runs down the page.
-const sideways = () => !narrow.matches;
-const pos = () => (sideways() ? wall.scrollLeft : scrollY);
-const span = () => (sideways() ? wall.clientWidth : innerHeight);
-const lead = () => (sideways() ? parseFloat(getComputedStyle(wall).paddingLeft) : 20);
-const at = (el) => (sideways() ? el.offsetLeft : el.getBoundingClientRect().top + scrollY) - lead();
-const go = (to, smooth = !still.matches) => {
-  const opts = { [sideways() ? 'left' : 'top']: Math.max(0, to), behavior: smooth ? 'smooth' : 'instant' };
-  (sideways() ? wall : window).scrollTo(opts);
+const FORMAT = {
+  'fujifilm-x100vi': 'APS-C digital',
+  'fujifilm-x100v': 'APS-C digital',
+  'ricoh-gr-ii': 'APS-C digital',
+  'canon-5d-mark-iii': 'full-frame digital',
+  'canon-a1300': 'compact digital',
+  'canon-60d': 'APS-C digital',
+  'nikon-p90': 'superzoom bridge',
+  'iphone': 'phone',
+  'film': '35 mm film',
+  'polaroid': 'instant',
 };
 
-/* ------------------------------------------------ the map is the scrollbar */
-
-let stops = []; // where each camera starts on the wall, plus where the last one ends
-const measure = () => {
-  stops = [...cams.map(at), at(end)];
-  // Each camera's segment is as long as its real stretch of the wall.
-  links.forEach((a, i) => a.style.setProperty('--n', Math.round(stops[i + 1] - stops[i])));
-};
-
-// x on the map -> wall position.
-const toWall = (x) => {
-  let i = links.findLastIndex((a) => x >= a.offsetLeft);
-  if (i < 0) return 0;
-  const t = Math.min(1, (x - links[i].offsetLeft) / links[i].offsetWidth);
-  return stops[i] + t * (stops[i + 1] - stops[i]);
-};
-
-let current = -1;
-let ready = false; // leave an incoming #camera link alone until the page has settled
-const draw = () => {
-  const p = pos();
-  const i = Math.max(0, Math.min(cams.length - 1, stops.findLastIndex((s) => p + span() * 0.3 >= s)));
-  if (i === current) return;
-  current = i;
-  links.forEach((a, n) => (n === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
-  // The bar covers the whole line of the camera on show (measured after the bold label has moved things).
-  here.style.setProperty('--x', `${links[i].offsetLeft}px`);
-  here.style.setProperty('--w', `${links[i].offsetWidth}px`);
-  if (map.scrollWidth > map.clientWidth) map.scrollTo({ left: links[i].offsetLeft - 20, behavior: 'smooth' });
-  if (ready) history.replaceState(null, '', i ? `#${cams[i].id}` : location.pathname); // a link straight to this camera
-};
-
-let queued = false;
-const onScroll = () => {
-  if (queued) return;
-  queued = true;
-  requestAnimationFrame(() => { queued = false; draw(); });
-};
-const relayout = () => { measure(); current = -1; draw(); };
-
-wall.addEventListener('scroll', onScroll, { passive: true });
-addEventListener('scroll', onScroll, { passive: true });
-addEventListener('resize', relayout);
-narrow.addEventListener('change', relayout);
-addEventListener('load', () => { relayout(); ready = true; });
-document.fonts?.ready.then(relayout);
-relayout();
-
-links.forEach((a, i) => a.addEventListener('click', (e) => {
-  e.preventDefault();
-  if (dragged) return;
-  go(stops[i]);
+// ---- read the photographs out of the fallback markup ----
+const cams = [...document.querySelectorAll('#data .cam')].map((sec) => ({
+  id: sec.id,
+  name: sec.dataset.name,
+  fmt: FORMAT[sec.id] || '',
+  photos: [...sec.querySelectorAll('a.ph')].map((a) => {
+    const img = a.querySelector('img');
+    return {
+      full: a.getAttribute('href'),
+      thumb: img.getAttribute('src'),
+      w: +a.dataset.w,
+      h: +a.dataset.h,
+      alt: img.getAttribute('alt') || '',
+    };
+  }),
 }));
 
-// Drag anywhere on the map to walk the wall.
-let dragging = false;
-let dragged = false;
-let downX = 0;
-const mapX = (e) => e.clientX - map.getBoundingClientRect().left + map.scrollLeft;
-map.addEventListener('pointerdown', (e) => {
-  if (!sideways() || e.button !== 0) return;
-  dragging = true;
-  dragged = false;
-  downX = e.clientX;
-});
-addEventListener('pointermove', (e) => {
-  if (!dragging) return;
-  if (!dragged && Math.abs(e.clientX - downX) < 5) return;
-  if (!dragged) { dragged = true; map.classList.add('is-dragging'); map.setPointerCapture(e.pointerId); }
-  go(toWall(mapX(e)) - span() / 2 + lead(), false);
-});
-const drop = () => { dragging = false; map.classList.remove('is-dragging'); setTimeout(() => { dragged = false; }); };
-addEventListener('pointerup', drop);
-addEventListener('pointercancel', drop);
-map.addEventListener('dragstart', (e) => e.preventDefault());
+const flat = [];
+cams.forEach((c, ci) => c.photos.forEach((p, pi) => flat.push({ ...p, cam: c, ci, pi })));
 
-/* ------------------------------------------------------------ walking it */
+const app = document.getElementById('app');
+const shot = document.getElementById('shot');
+const navimg = document.getElementById('navimg');
+const navrect = document.getElementById('navrect');
+const stage = document.getElementById('stage');
+const foldersEl = document.getElementById('folders');
+const filmEl = document.getElementById('film');
+const libraryEl = document.getElementById('library');
+const small = matchMedia('(max-width: 900px)');
 
-// A mouse wheel walks the wall sideways.
-wall.addEventListener('wheel', (e) => {
-  if (!sideways() || e.ctrlKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+let sel = 0;
+
+// ---- folders (the cameras) ----
+const folderIcon = '<svg class="fi" viewBox="0 0 24 24"><path d="M3 7l6 0 2 2 10 0 0 10-18 0z"/></svg>';
+cams.forEach((c, ci) => {
+  const first = flat.findIndex((f) => f.ci === ci);
+  const b = document.createElement('button');
+  b.className = 'folder';
+  b.type = 'button';
+  b.innerHTML = `${folderIcon}<span class="fn">${c.name}</span><span class="fc">${c.photos.length}</span>`;
+  b.addEventListener('click', () => { show('develop'); pick(first); });
+  foldersEl.appendChild(b);
+});
+document.getElementById('folders-n').textContent = cams.length + ' folders';
+
+// ---- filmstrip (every frame) ----
+flat.forEach((f, i) => {
+  const c = document.createElement('button');
+  c.className = 'cell';
+  c.type = 'button';
+  c.dataset.i = i;
+  c.setAttribute('aria-label', `${f.cam.name}, frame ${f.pi + 1} of ${f.cam.photos.length}`);
+  c.innerHTML = `<img src="${f.thumb}" alt="" loading="lazy">`;
+  c.addEventListener('click', () => pick(i));
+  filmEl.appendChild(c);
+});
+
+// ---- library (the grid "just look" view) ----
+cams.forEach((c, ci) => {
+  const g = document.createElement('section');
+  g.className = 'lib-group';
+  g.innerHTML = `<h2 class="lib-h">${c.name} <span class="n">${c.photos.length}</span></h2>`;
+  const grid = document.createElement('div');
+  grid.className = 'lib-grid';
+  c.photos.forEach((p, pi) => {
+    const i = flat.findIndex((f) => f.ci === ci && f.pi === pi);
+    const cell = document.createElement('button');
+    cell.className = 'lib-cell';
+    cell.type = 'button';
+    cell.innerHTML = `<img src="${p.thumb}" alt="${p.alt.replace(/"/g, '&quot;')}" loading="lazy">`;
+    cell.addEventListener('click', () => { show('develop'); pick(i); });
+    grid.appendChild(cell);
+  });
+  g.appendChild(grid);
+  libraryEl.appendChild(g);
+});
+
+// ---- views ----
+function show(view) {
+  app.dataset.view = view;
+  document.getElementById('tab-library').classList.toggle('on', view === 'library');
+  document.getElementById('tab-develop').classList.toggle('on', view === 'develop');
+}
+
+// ---- pick a photograph ----
+function pick(i) {
+  sel = (i + flat.length) % flat.length;
+  const f = flat[sel];
+  shot.src = f.full;
+  shot.alt = f.alt;
+  navimg.src = f.thumb;
+  document.querySelectorAll('.folder').forEach((b, bi) => {
+    b.classList.toggle('on', bi === f.ci);
+    b.setAttribute('aria-current', bi === f.ci ? 'true' : 'false');
+  });
+  document.querySelectorAll('.cell').forEach((c) => {
+    const on = +c.dataset.i === sel;
+    c.classList.toggle('sel', on);
+    c.setAttribute('aria-current', on ? 'true' : 'false');
+  });
+  const sc = document.querySelector(`.cell[data-i="${sel}"]`);
+  if (sc) sc.scrollIntoView({ inline: 'center', block: 'nearest' });
+  document.getElementById('camname').textContent = f.cam.name;
+  document.getElementById('camfmt').textContent = 'Shot on · ' + f.cam.fmt;
+  document.getElementById('dims').textContent = f.w + ' × ' + f.h;
+  document.getElementById('count').textContent = flat.length + ' photos';
+  document.getElementById('fname').textContent = f.full.split('/').pop();
+  drawHist(sel);
+  resetZoom();
+}
+
+// ---- a stand-in histogram, steady per photograph ----
+function histPath(seed, peak) {
+  let s = seed * 9301 + 49297;
+  const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+  const pts = [[0, 40]];
+  for (let x = 0; x <= 100; x += 4) {
+    const base = Math.exp(-Math.pow((x - peak) / 26, 2)) * 34;
+    pts.push([x, 40 - Math.max(1, base + (rnd() - 0.5) * 6)]);
+  }
+  pts.push([100, 40]);
+  return 'M' + pts.map((p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L') + 'Z';
+}
+function drawHist(i) {
+  const peaks = [32, 54, 70];
+  const cols = ['#d85c5c', '#5fb06a', '#5f8fd8'];
+  document.getElementById('hist').innerHTML = peaks
+    .map((pk, k) => `<path d="${histPath(i * 7 + k * 31, pk)}" fill="${cols[k]}" fill-opacity="0.5" stroke="none" style="mix-blend-mode:screen"/>`)
+    .join('');
+}
+
+// ---- zoom & pan on the canvas ----
+let z = 1, tx = 0, ty = 0, zt = 2.6, moved = false, down = null;
+function computeZt() {
+  zt = (shot.naturalWidth && shot.clientWidth)
+    ? Math.max(2, Math.min(shot.naturalWidth / shot.clientWidth, 4)) : 2.6;
+}
+function clampPan() {
+  const mx = (z - 1) * shot.clientWidth / 2;
+  const my = (z - 1) * shot.clientHeight / 2;
+  tx = Math.max(-mx, Math.min(mx, tx));
+  ty = Math.max(-my, Math.min(my, ty));
+}
+function applyZoom() {
+  clampPan();
+  shot.style.transform = `translate(${tx}px,${ty}px) scale(${z})`;
+  stage.classList.toggle('zoomed', z > 1);
+  stage.style.cursor = z > 1 ? 'grab' : 'zoom-in';
+  drawNavRect();
+}
+function drawNavRect() {
+  if (z <= 1) { navrect.style.display = 'none'; return; }
+  const nw = navimg.clientWidth, nh = navimg.clientHeight;
+  const rw = nw / z, rh = nh / z;
+  const cx = 0.5 - tx / (shot.clientWidth * z);
+  const cy = 0.5 - ty / (shot.clientHeight * z);
+  navrect.style.display = 'block';
+  navrect.style.width = rw + 'px';
+  navrect.style.height = rh + 'px';
+  navrect.style.left = (nw * cx - rw / 2) + 'px';
+  navrect.style.top = (nh * cy - rh / 2) + 'px';
+}
+function resetZoom() {
+  z = 1; tx = 0; ty = 0;
+  if (shot.complete) computeZt();
+  else shot.onload = () => { computeZt(); applyZoom(); };
+  applyZoom();
+}
+function zoomTo(level, ex, ey) {
+  if (level <= 1) { z = 1; tx = 0; ty = 0; }
+  else {
+    z = level;
+    if (ex != null) {
+      const r = shot.getBoundingClientRect();
+      tx = -(ex - (r.left + r.width / 2)) * z;
+      ty = -(ey - (r.top + r.height / 2)) * z;
+    }
+  }
+  applyZoom();
+}
+stage.addEventListener('pointerdown', (e) => {
+  if (z <= 1) return;
   e.preventDefault();
-  wall.scrollLeft += e.deltaY * (e.deltaMode === 1 ? 32 : 1);
-}, { passive: false });
+  down = { x: e.clientX, y: e.clientY, tx, ty };
+  moved = false;
+  stage.classList.add('grab');
+  stage.setPointerCapture(e.pointerId);
+});
+stage.addEventListener('dragstart', (e) => e.preventDefault());
+addEventListener('pointermove', (e) => {
+  if (!down) return;
+  const dx = e.clientX - down.x, dy = e.clientY - down.y;
+  if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+  tx = down.tx + dx; ty = down.ty + dy;
+  applyZoom();
+});
+addEventListener('pointerup', () => {
+  if (down) { down = null; stage.classList.remove('grab'); setTimeout(() => { moved = false; }, 0); }
+});
+stage.addEventListener('click', (e) => {
+  if (moved) return;
+  if (z > 1) zoomTo(1);
+  else zoomTo(zt, e.clientX, e.clientY);
+});
+document.getElementById('zfit').addEventListener('click', () => zoomTo(1));
+document.getElementById('z100').addEventListener('click', () => {
+  zoomTo(Math.max(1.05, (shot.naturalWidth / shot.clientWidth) || zt));
+});
 
-// Arrow keys step one whole frame; number keys jump to a camera.
-const frames = [...wall.querySelectorAll('.plate, .ph, .end')];
-let aim = null; // where a step in flight is heading, so quick presses add up
-let settle;
-wall.addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeout(() => { aim = null; }, 150); }, { passive: true });
-const step = (dir) => {
-  const p = aim ?? pos();
-  const marks = frames.map(at);
-  const next = dir > 0 ? marks.find((m) => m > p + 4) : marks.findLast((m) => m < p - 4);
-  if (next === undefined) return;
-  aim = next;
-  go(next);
-};
+// ---- tabs, grid shortcut ----
+document.getElementById('tab-library').addEventListener('click', () => show('library'));
+document.getElementById('tab-develop').addEventListener('click', () => show('develop'));
+document.getElementById('to-library').addEventListener('click', () => show('library'));
+
+// ---- theme ----
+const lights = document.getElementById('lights');
+function syncLights() {
+  lights.textContent = document.documentElement.dataset.theme === 'light' ? 'Lights off' : 'Lights on';
+}
+lights.addEventListener('click', () => {
+  const on = document.documentElement.dataset.theme === 'light';
+  if (on) delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = 'light';
+  try { localStorage.setItem('theme', on ? 'dark' : 'light'); } catch (e) {}
+  syncLights();
+});
+syncLights();
+
+// ---- keyboard ----
 addEventListener('keydown', (e) => {
-  if (viewer.open || e.metaKey || e.ctrlKey || e.altKey) return;
-  const n = /^[0-9]$/.test(e.key) ? (+e.key || 10) - 1 : -1; // 1 to 9, then 0 for the tenth camera
-  if (cams[n]) return go(stops[n]);
-  if (!sideways()) return;
-  if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
-  else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
-  else if (e.key === 'Home') { e.preventDefault(); go(0); }
-  else if (e.key === 'End') { e.preventDefault(); go(at(end)); }
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (app.dataset.view === 'library') {
+    if (e.key === 'Escape') { /* stay */ }
+    return;
+  }
+  if (e.key === 'ArrowRight') { e.preventDefault(); pick(sel + 1); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); pick(sel - 1); }
+  else if (e.key === 'Escape') { if (z > 1) zoomTo(1); else show('library'); }
 });
 
-end.querySelector('a').addEventListener('click', (e) => { e.preventDefault(); go(0); });
-
-// Drag the wall with a mouse; letting go settles on the next whole frame that way.
-let grab = null;
-let pulled = false; // true for the click that ends a drag, so it does not open a photo
-wall.addEventListener('pointerdown', (e) => {
-  if (!sideways() || e.pointerType !== 'mouse' || e.button !== 0) return;
-  grab = { x: e.clientX, from: wall.scrollLeft, moved: false };
-});
-addEventListener('pointermove', (e) => {
-  if (!grab) return;
-  const dx = e.clientX - grab.x;
-  if (!grab.moved && Math.abs(dx) < 6) return;
-  grab.moved = true;
-  wall.classList.add('is-dragging');
-  wall.scrollLeft = grab.from - dx;
-});
-const letGo = (e) => {
-  if (!grab) return;
-  const { moved, x } = grab;
-  grab = null;
-  if (!moved) return;
-  wall.classList.remove('is-dragging');
-  pulled = true;
-  setTimeout(() => { pulled = false; });
-  aim = null;
-  step(e.clientX < x ? 1 : -1);
-};
-addEventListener('pointerup', letGo);
-addEventListener('pointercancel', letGo);
-wall.addEventListener('click', (e) => { if (pulled) { e.preventDefault(); e.stopPropagation(); } }, true);
-wall.addEventListener('dragstart', (e) => e.preventDefault());
-
-/* ----------------------------------------------------------------- viewer */
-
-const viewer = document.getElementById('viewer');
-const big = viewer.insertBefore(new Image(), viewer.firstChild);
-const camName = document.getElementById('viewer-cam');
-const count = document.getElementById('viewer-count');
-let shown = -1;
-
-const show = (i) => {
-  shown = (i + photos.length) % photos.length;
-  const a = photos[shown];
-  const small = a.querySelector('img');
-  const cam = a.closest('.cam');
-  const set = [...cam.querySelectorAll('.ph')];
-  // The wall copy shows at once; the full file replaces it when it has arrived.
-  big.width = a.dataset.w;
-  big.height = a.dataset.h;
-  big.alt = small.alt;
-  big.src = small.currentSrc || small.src;
-  const full = new Image();
-  full.onload = () => { if (photos[shown] === a) big.src = full.src; };
-  full.src = a.href;
-  camName.textContent = cam.dataset.name;
-  count.textContent = `${set.indexOf(a) + 1} / ${set.length}`;
-};
-
-// Run a change as a view transition where the browser can, with the photo as the shared element.
-const morph = (from, change) => {
-  if (!document.startViewTransition || still.matches) return change();
-  from.style.viewTransitionName = 'shot';
-  const t = document.startViewTransition(() => { from.style.viewTransitionName = ''; change(); });
-  t.finished.finally(() => { big.style.viewTransitionName = ''; photos.forEach((p) => (p.firstChild.style.viewTransitionName = '')); });
-};
-
-const open = (i) => {
-  show(i);
-  morph(photos[i].firstChild, () => { big.style.viewTransitionName = 'shot'; viewer.showModal(); });
-};
-const close = () => {
-  const a = photos[shown];
-  // Leave the visitor on the wall at the photo they were last looking at.
-  go(at(a) - (span() - a.offsetWidth) / 2 + lead(), false);
-  morph(big, () => { big.style.viewTransitionName = ''; a.firstChild.style.viewTransitionName = 'shot'; viewer.close(); });
-  a.focus({ preventScroll: true });
-};
-
-photos.forEach((a, i) => a.addEventListener('click', (e) => {
-  if (e.metaKey || e.ctrlKey || e.shiftKey) return; // let people open the file in a new tab
-  e.preventDefault();
-  open(i);
-}));
-document.getElementById('viewer-prev').addEventListener('click', () => show(shown - 1));
-document.getElementById('viewer-next').addEventListener('click', () => show(shown + 1));
-document.getElementById('viewer-close').addEventListener('click', close);
-big.addEventListener('click', () => { if (!flicked) close(); });
-big.draggable = false;
-
-// Drag sideways with a mouse to step, the same as a swipe.
-let flickX = null;
-let flicked = false;
-viewer.addEventListener('pointerdown', (e) => { flickX = e.pointerType === 'mouse' && e.button === 0 ? e.clientX : null; });
-viewer.addEventListener('pointerup', (e) => {
-  if (flickX === null) return;
-  const dx = e.clientX - flickX;
-  flickX = null;
-  if (Math.abs(dx) < 50) return;
-  flicked = true;
-  setTimeout(() => { flicked = false; });
-  show(shown + (dx < 0 ? 1 : -1));
-});
-viewer.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
-// Swipe sideways to step on touch screens.
-let touchX = null;
-viewer.addEventListener('touchstart', (e) => { touchX = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
-viewer.addEventListener('touchend', (e) => {
-  if (touchX === null) return;
-  const dx = e.changedTouches[0].clientX - touchX;
-  touchX = null;
-  if (Math.abs(dx) > 50) show(shown + (dx < 0 ? 1 : -1));
-}, { passive: true });
-viewer.addEventListener('keydown', (e) => {
-  if (e.key === 'ArrowRight') show(shown + 1);
-  else if (e.key === 'ArrowLeft') show(shown - 1);
-});
+// ---- go ----
+show(small.matches ? 'library' : 'develop');
+pick(0);
