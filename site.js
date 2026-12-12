@@ -248,6 +248,13 @@ lights.addEventListener('click', () => {
 });
 syncLights();
 
+// ---- decorative tool row: click to select, does nothing to the photo ----
+const tools = document.querySelectorAll('.tools .tl');
+tools.forEach((tl) => tl.addEventListener('click', () => {
+  tools.forEach((t) => t.classList.remove('on'));
+  tl.classList.add('on');
+}));
+
 // ---- decorative Basic sliders: draggable, but they do nothing to the photo ----
 function fmtSlider(v, dec) {
   const f = dec ? v.toFixed(dec) : String(Math.round(v));

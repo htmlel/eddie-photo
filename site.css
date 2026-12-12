@@ -151,8 +151,9 @@ a { color: inherit; }
 /* right: develop */
 .hist { padding: 12px 12px 0; flex: none; }
 .hist svg { width: 100%; height: 76px; display: block; }
-.tools { display: flex; gap: 4px; padding: 12px; border-bottom: 1px solid var(--line); flex: none; }
-.tools .tl { width: 30px; height: 30px; display: grid; place-items: center; color: var(--muted); border: 1px solid transparent; border-radius: 4px; }
+.tools { display: flex; gap: 16px; justify-content: center; padding: 12px; border-bottom: 1px solid var(--line); flex: none; }
+.tools .tl { width: 32px; height: 32px; display: grid; place-items: center; color: var(--muted); border: 1px solid transparent; border-radius: 6px; cursor: pointer; }
+.tools .tl:hover { color: var(--ink); }
 .tools .tl.on { color: var(--ink); background: var(--panel2); border-color: var(--line); }
 .shoton { padding: 14px 14px 4px; flex: none; }
 .shoton h2 { margin: 0; font-size: 17px; font-weight: 600; }
@@ -160,7 +161,7 @@ a { color: inherit; }
 .basic { padding: 8px 14px 18px; user-select: none; }
 .basic .bh { color: var(--muted); font-size: 11px; letter-spacing: 0.14em; margin: 14px 0 10px; }
 .slider { display: grid; grid-template-columns: 70px 1fr 34px; align-items: center; gap: 10px; margin: 9px 0; color: var(--muted); }
-.slider .tk { position: relative; height: 3px; background: var(--line); background-clip: content-box; padding: 9px 0; margin: -9px 0; border-radius: 2px; cursor: pointer; touch-action: none; }
+.slider .tk { box-sizing: content-box; position: relative; height: 3px; background: var(--line); background-clip: content-box; padding: 9px 0; margin: -9px 0; border-radius: 2px; cursor: pointer; touch-action: none; }
 .slider .tk i { position: absolute; top: 50%; width: 12px; height: 12px; border-radius: 50%; background: var(--muted); translate: -50% -50%; cursor: ew-resize; transition: background 0.12s; }
 .slider:hover .tk i, .slider .tk i.drag { background: var(--ink); }
 .slider .v { text-align: right; font-family: var(--mono); font-size: 11px; }
