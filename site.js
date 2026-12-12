@@ -167,15 +167,20 @@ function applyZoom() {
 }
 function drawNavRect() {
   if (z <= 1) { navrect.style.display = 'none'; return; }
-  const nw = navimg.clientWidth, nh = navimg.clientHeight;
-  const rw = nw / z, rh = nh / z;
+  const bw = navimg.clientWidth, bh = navimg.clientHeight;
+  const na = navimg.naturalWidth / navimg.naturalHeight, ba = bw / bh;
+  // the image is object-fit:contain inside the fixed box, so find its drawn rect
+  let cw, ch, ox, oy;
+  if (na > ba) { cw = bw; ch = bw / na; ox = 0; oy = (bh - ch) / 2; }
+  else { ch = bh; cw = bh * na; ox = (bw - cw) / 2; oy = 0; }
+  const rw = cw / z, rh = ch / z;
   const cx = 0.5 - tx / (shot.clientWidth * z);
   const cy = 0.5 - ty / (shot.clientHeight * z);
   navrect.style.display = 'block';
   navrect.style.width = rw + 'px';
   navrect.style.height = rh + 'px';
-  navrect.style.left = (nw * cx - rw / 2) + 'px';
-  navrect.style.top = (nh * cy - rh / 2) + 'px';
+  navrect.style.left = (ox + cw * cx - rw / 2) + 'px';
+  navrect.style.top = (oy + ch * cy - rh / 2) + 'px';
 }
 function resetZoom() {
   z = 1; tx = 0; ty = 0;
