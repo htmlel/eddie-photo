@@ -248,6 +248,33 @@ lights.addEventListener('click', () => {
 });
 syncLights();
 
+// ---- decorative Basic sliders: draggable, but they do nothing to the photo ----
+function fmtSlider(v, dec) {
+  const f = dec ? v.toFixed(dec) : String(Math.round(v));
+  if (v > 0) return '+' + f;
+  if (v < 0) return '−' + f.slice(1);
+  return f;
+}
+document.querySelectorAll('.basic .slider').forEach((sl) => {
+  const max = +sl.dataset.max, dec = +(sl.dataset.dec || 0), step = dec ? 0.05 : 1;
+  let val = +(sl.dataset.val || 0);
+  const tk = sl.querySelector('.tk'), knob = sl.querySelector('i'), out = sl.querySelector('.v');
+  const render = () => { knob.style.left = (50 + val / (2 * max) * 100) + '%'; out.textContent = fmtSlider(val, dec); };
+  const setFromX = (x) => {
+    const r = tk.getBoundingClientRect();
+    const frac = Math.max(0, Math.min(1, (x - r.left) / r.width));
+    val = Math.round((frac - 0.5) * 2 * max / step) * step;
+    render();
+  };
+  let dragging = false;
+  tk.addEventListener('pointerdown', (e) => { dragging = true; knob.classList.add('drag'); tk.setPointerCapture(e.pointerId); setFromX(e.clientX); e.preventDefault(); });
+  tk.addEventListener('pointermove', (e) => { if (dragging) setFromX(e.clientX); });
+  const end = () => { dragging = false; knob.classList.remove('drag'); };
+  tk.addEventListener('pointerup', end);
+  tk.addEventListener('pointercancel', end);
+  render();
+});
+
 // ---- keyboard ----
 addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
