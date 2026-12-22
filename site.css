@@ -75,8 +75,13 @@ a { color: inherit; }
 @media (max-width: 640px) { .home section { padding-top: 88px; } }
 @media (max-width: 1100px) {
   .mark { position: absolute; left: 24px; }
-  body:has(.top) .mark { position: fixed; }
   .top { gap: 16px; padding: 0 20px; }
+}
+/* On the home page Home sits in the top row: at the left edge, or on phones spaced evenly with the rest. */
+.top .mark { position: static; margin-right: auto; }
+@media (max-width: 640px) {
+  .top { justify-content: space-evenly; gap: 0; padding: 0; }
+  .top .mark { margin-right: 0; }
 }
 
 /* ------------------------------------------------------------- photographs */

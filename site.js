@@ -3,7 +3,7 @@ addEventListener('load', () => requestAnimationFrame(() => document.documentElem
 
 // Home page: whichever section sits a third of the way down the screen is the one
 // in focus. Its name in the row along the top is marked and the other sections fade back.
-const links = [...document.querySelectorAll('.top a')];
+const links = [...document.querySelectorAll('.top a:not(.mark)')];
 const sections = [...document.querySelectorAll('.home section')];
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
