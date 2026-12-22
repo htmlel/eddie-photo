@@ -41,7 +41,7 @@ a { color: inherit; }
 .mark:hover { color: var(--ink); }
 /* Home page: the section names run along the top, on a strip of the page colour so the
    page scrolls under them. The section in focus is underlined, not bold, so nothing shifts. */
-.top { position: fixed; inset: 0 0 auto; z-index: 2; display: flex; justify-content: flex-end; align-items: center; gap: 24px; height: 78px; padding: 0 28px; background: var(--bg); font-size: 13px; }
+.top { position: fixed; inset: 0 0 auto; z-index: 2; display: flex; justify-content: center; align-items: center; gap: 24px; height: 78px; padding: 0 28px; background: var(--bg); font-size: 13px; }
 .top a { color: var(--muted); text-decoration: none; text-underline-offset: 6px; }
 .top a:hover, .top a.on { color: var(--ink); }
 .top a.on { text-decoration: underline; }
@@ -77,12 +77,9 @@ a { color: inherit; }
   .mark { position: absolute; left: 24px; }
   .top { gap: 16px; padding: 0 20px; }
 }
-/* On the home page Home sits in the top row: at the left edge, or on phones spaced evenly with the rest. */
-.top .mark { position: static; margin-right: auto; }
-@media (max-width: 640px) {
-  .top { justify-content: space-evenly; gap: 0; padding: 0; }
-  .top .mark { margin-right: 0; }
-}
+/* On the home page Home sits in the top row with the section names: one centred group, or on phones spaced evenly. */
+.top .mark { position: static; }
+@media (max-width: 640px) { .top { justify-content: space-evenly; gap: 0; padding: 0; } }
 
 /* ------------------------------------------------------------- photographs */
 /* Photos float in loose, staggered columns, each whole at its own shape, and scroll
