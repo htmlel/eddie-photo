@@ -14,13 +14,13 @@ from PIL import Image, ImageOps
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PHOTOS = os.path.join(ROOT, 'images/photos')
-INDEX = os.path.join(ROOT, 'index.html')
+INDEX = os.path.join(ROOT, 'photos.html')
 KINDS = ('.jpg', '.jpeg', '.png', '.heic', '.heif', '.tif', '.tiff', '.cr2', '.cr3', '.dng', '.nef', '.arw', '.raf')
 FULL_EDGE, WALL_HEIGHT = 2400, 1200
 
 
 def cameras():
-    """Slugs of the camera sections that exist in index.html."""
+    """Slugs of the camera sections that exist in photos.html."""
     return re.findall(r'<section class="cam" id="([^"]+)"', open(INDEX).read())
 
 

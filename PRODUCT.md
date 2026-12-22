@@ -8,15 +8,15 @@ web
 
 ## Users
 
-People who come to see Eddie Cisneros's photographs: friends, the people in the portraits, and anyone who follows a link to eddiecisneros.com. They come to look. Nothing else is asked of them (confirmed: "Just look").
+People who follow a link to eddiecisneros.com: friends, the people in the portraits, and anyone curious what Eddie makes. They come to look and to click through to his things. Nothing else is asked of them.
 
 ## Product Purpose
 
-A personal photography site for Eddie Cisneros, a photographer in Los Angeles. It shows the photographs, grouped by the camera each was taken with, the same way Eddie groups them in Flickr albums. Success is that the photos are easy to see large and easy to browse by camera.
+A personal site for Eddie Cisneros, a photographer and developer in Los Angeles. In his words: "a unique site that lets people see what kind of things i do and reflects who i am". One short home page links to his photographs, his websites and his Mac apps; the photographs have their own page and each app has a small page of its own. Success is that a visitor can tell in a few seconds what he does and reach any of it in one click.
 
 ## Positioning
 
-The work is organized by camera, not by subject or date: ten cameras from a Nikon P90 point-and-shoot through iPhone, Polaroid, film and a Canon 5D Mark III to the Fujifilm X100V and X100VI and a Canon PowerShot A1300. The collection reads as one person's eye moving through different tools over about fifteen years.
+Minimal: few words, plain links, nothing that reads as a sales page. The photographs are still filed by camera behind the scenes (the camera names are not shown on the page): ten cameras from a Nikon P90 point-and-shoot through iPhone, Polaroid, film and a Canon 5D Mark III to the Fujifilm X100V and X100VI and a Canon PowerShot A1300. The collection reads as one person's eye moving through different tools over about fifteen years.
 
 ## Operating Context
 
@@ -26,25 +26,28 @@ Static HTML, CSS and JavaScript in the GitHub repo htmlel/eddie-photo, served by
 
 - Camera groups, in Eddie's chosen order: newest camera first by the year it came out, then the three with no single year. Fujifilm X100VI (2), Fujifilm X100V (16), Ricoh GR II (6), Canon 5D Mark III (16; one more, the canyon portrait 001, is hidden for now at Eddie's request), Canon A1300 (1; a PowerShot A1300, lettered short like the 60D and P90), Canon 60D (12), Nikon P90 (12), iPhone (34), Film (7), Polaroid (2). 108 photos. The seven oldest groups match Eddie's Flickr album names; the Fujifilm and A1300 groups were sorted by the camera named in each file's metadata.
 - No concert photos anywhere on the site. This removes the two Flickr shoot albums (TiRon & Ayomari, Flashbang Grenada) and five loose stage shots.
-- No book, no page-flip, no on-page editing or publishing tools.
-- The photos carry no camera metadata and no titles or captions; the camera grouping lives in the folder each photo sits in and in `index.html`.
+- No book, no page-flip, no photo-editor interface, no dark mode, no about page (the one-line intro says it all), no collage of photos on the home page, no portrait of Eddie as a button or icon.
+- Home page sections: Photographs, Websites (Greedy at howgreedy.com, Asciilloscope at asciilloscope.com), Apps (GRAIIN Lab, Sift, Sill, Tell, Tuck, PlayKey, Net Watch, USB-Live2; each with a page in `apps/` written from that app's README and a link to its public GitHub repo), Contact (email, Instagram, GitHub).
+- `PlaydateGames` and `ClaudeCodeMobile` are private repos: ask Eddie before mentioning them.
+- The photos carry no camera metadata and no titles or captions; the camera grouping lives in the folder each photo sits in and in `photos.html`.
 - Photos are mixed orientation: mostly 3:2 landscape, plus 3:4 and tall phone frames, squares, and scanned instant prints with their own borders.
-- An about page (`about.html`) shows a portrait of Eddie, his name, and his own words: he lives in Los Angeles and likes street photography, portraits and sometimes landscapes. It lists his email and Instagram (@seylum). Nothing else is claimed.
 
 ## Brand Commitments
 
 - Name on the site: Eddie Cisneros.
-- Binding reference from Eddie: the portfolio sites in themframes.com's "11 Incredible Photography Websites" list. The traits it names: the images are the main event, full-bleed, simple and clutter-free, mixed vertical and horizontal images, light and dark mode.
+- References Eddie sent, as directions and not to be copied: charanravi.com (the home page, but in a light mode), gregorcollienne.com (the photographs), oxygenie.netlify.app (the app pages). He removed a fixed list on the left of the home page because it copied the first of these.
+- The intro reads "Eddie Cisneros. Photographer and developer based in Los Angeles." He found longer versions too much and anything salesy tacky.
 
 ## Evidence on Hand
 
-- 108 photographs in `images/photos/<camera>/`, listed in `index.html`.
-- `images/favicon-64x64.png`, and a portrait of Eddie at `images/about/eddie-cisneros.jpg`.
+- 108 photographs in `images/photos/<camera>/`, listed in `photos.html`.
+- App icons in `images/home/`, each app's README in its repo at github.com/htmlel.
+- `images/favicon-64x64.png`, and a portrait of Eddie at `images/about/eddie-cisneros.jpg` (not used on the site).
 - No bio, captions, dates, client list or press. Do not invent any.
 
 ## Product Principles
 
-1. The photograph is the page. Chrome stays out of its way.
-2. Camera is the only navigation.
+1. Say little. The work is one click away.
+2. On the photographs page, the photograph is the page.
 3. Nothing is claimed that Eddie did not write.
 4. It must keep working as plain files on GitHub Pages.
