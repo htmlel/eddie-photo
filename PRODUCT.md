@@ -42,7 +42,7 @@ Static HTML, CSS and JavaScript in the GitHub repo htmlel/eddie-photo, served by
 
 - 108 photographs in `images/photos/<camera>/`, listed in `photos.html`.
 - App icons in `images/home/`, each app's README in its repo at github.com/htmlel.
-- A portrait of Eddie at `images/about/eddie-cisneros.jpg` (not used on the site). The pixel camera tab icon was removed; the pages have no tab icon.
+- A portrait of Eddie at `images/about/eddie-cisneros.jpg` (not used on the site). The tab icon is `images/favicon.png`: "EC" in the site's font, dark on the page colour with a dark outline (it replaced a pixel camera Eddie no longer wanted).
 - No bio, captions, dates, client list or press. Do not invent any.
 
 ## Product Principles
