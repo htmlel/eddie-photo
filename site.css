@@ -26,7 +26,7 @@ a { color: inherit; }
 ::selection { background: var(--ink); color: var(--bg); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ------------------------------------------------- shared: mark, section names */
+/* ------------------------------------------------- shared: top row */
 @media (prefers-reduced-motion: no-preference) {
   /* Smooth only once the page has loaded (site.js adds .ready), so arriving at index.html#apps
      from an app page starts at Apps instead of scrolling down to it. */
@@ -36,10 +36,7 @@ a { color: inherit; }
   .say span:nth-child(2) { animation-delay: 0.9s; }
 }
 @keyframes rise { from { opacity: 0; filter: blur(6px); translate: 0 14px; } }
-/* The way home, top left on every page: a word, in the same small type as the section names. */
-.mark { position: fixed; top: 29px; left: 28px; z-index: 3; color: var(--muted); font-size: 13px; text-decoration: none; }
-.mark:hover { color: var(--ink); }
-/* Home page: the section names run along the top, on a strip of the page colour so the
+/* Every page: Home and the section names run along the top, on a strip of the page colour so the
    page scrolls under them. The section in focus is underlined, not bold, so nothing shifts. */
 .top { position: fixed; inset: 0 0 auto; z-index: 2; display: flex; justify-content: center; align-items: center; gap: 24px; height: 78px; padding: 0 28px; background: var(--bg); font-size: 13px; }
 .top a { color: var(--muted); text-decoration: none; text-underline-offset: 6px; }
@@ -67,18 +64,16 @@ a { color: inherit; }
 .card h3 { padding-right: 52px; font-size: 1.25rem; font-weight: 600; line-height: 1.2; }
 .card p { margin-top: 6px; font-size: 0.9375rem; }
 .card .tag { display: block; margin-top: 18px; font-size: 0.8125rem; color: var(--muted); }
-.card .ic { position: absolute; top: 18px; right: 18px; width: 40px; height: 40px; }
+.card .ic { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; }
 .home .reach { display: grid; gap: 8px; font-size: 1.25rem; }
 .reach a { width: fit-content; text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
 .reach a:hover { text-decoration-color: currentColor; }
 @media (min-width: 640px) { .cards.two { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .home section { padding-top: 88px; } }
 @media (max-width: 1100px) {
-  .mark { position: absolute; left: 24px; }
   .top { gap: 16px; padding: 0 20px; }
 }
-/* On the home page Home sits in the top row with the section names: one centred group, or on phones spaced evenly. */
-.top .mark { position: static; }
+/* On phones the row is spaced evenly across. */
 @media (max-width: 640px) { .top { justify-content: space-evenly; gap: 0; padding: 0; } }
 
 /* ------------------------------------------------------------- photographs */
@@ -121,8 +116,6 @@ a { color: inherit; }
 .app { display: grid; grid-template-columns: auto minmax(0, 24rem); gap: 36px; justify-content: center; align-content: center; min-height: 100svh; padding: 96px 24px; }
 .app > img { width: 112px; height: 112px; }
 /* Back to the app list, above the icon. */
-.app .back { grid-column: 1 / -1; justify-self: start; color: var(--muted); font-size: 14px; text-decoration: none; }
-.app .back:hover { color: var(--ink); }
 .app h1 { margin: 0 0 12px; font-size: 2.25rem; font-weight: 600; line-height: 1.1; letter-spacing: -0.015em; }
 .app p { margin: 0 0 16px; text-wrap: pretty; }
 .app .lede { font-size: 1.125rem; font-weight: 600; line-height: 1.35; }

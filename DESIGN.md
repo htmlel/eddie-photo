@@ -66,9 +66,9 @@ Three kinds of page, all light, all in one typeface, all plain files (`site.css`
 
 - **Home (`index.html`).** One narrow centred column. A large two-line intro, then Photographs, Websites, Apps and Contact, each a big heading over outlined cards or plain links. The section at about a third of the way down the screen is in focus; the others fade back.
 - **Photographs (`photos.html`).** Nothing but the photos, scattered in loose staggered columns on the page colour, each whole at its own shape.
-- **App pages (`apps/*.html`).** Icon, name, one bold line, two short paragraphs, the macOS version needed, and a "View on GitHub" badge. A small "← Apps" link returns to the app list.
+- **App pages (`apps/*.html`).** Icon, name, one bold line, two short paragraphs, the macOS version needed, and a "View on GitHub" badge. Apps in the top row returns to the app list.
 
-The top left of every page says "Home".
+Every page has the same centred row along the top: Home and the four section names.
 
 ## Colors
 
@@ -81,7 +81,7 @@ Sofia Sans (variable, self-hosted in `assets/fonts/`) for everything. Size and w
 ## Layout
 
 - Home: a `44rem` column, sections `128px` apart (`88px` on phones). App cards sit two across from 640px up.
-- A fixed strip along the top (`78px`, page colour) holds "Home" and the four section names as one centred group on the home page (spaced evenly across on phones). On the photographs and app pages "Home" sits alone at the top left. The name of the section in focus is underlined, not bolded, so the row never shifts.
+- A fixed strip along the top (`78px`, page colour) holds "Home" and the four section names as one centred group on every page (spaced evenly across on phones). The name of the section in focus, or that the page belongs to, is underlined, not bolded, so the row never shifts.
 - Photographs: a four-column grid (two on phones) with wide gaps; each photo's width follows its shape and every few photos are nudged down or to one side, so the page reads as a scatter and not a grid. The camera sections remain in the markup (`tools/add_photos.py` files photos by camera) but their names are hidden.
 - App pages: icon beside a `24rem` text column, centred on the screen; stacked on phones.
 
